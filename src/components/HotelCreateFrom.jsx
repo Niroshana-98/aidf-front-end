@@ -76,6 +76,9 @@ export default function HotelCreateForm() {
     beds: z.number().min(1).max(4, {
       message: "Maximum 4 beds allowed",
     }),
+    totalRooms: z.number().min(1).max(50, {
+      message: "Maximum 50 rooms allowed",
+    }),
     category: z.string().min(1, {
       message: "Please select a hotel category",
     }),
@@ -110,6 +113,7 @@ export default function HotelCreateForm() {
       rating: 0,
       maxGuests: 1,
       beds: 1,
+      totalRooms: 5,
       category: "",
       roomType: "",
       amenities: [],

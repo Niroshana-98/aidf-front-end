@@ -20,8 +20,10 @@ import AdminProfile from "./pages/admin/profile.page.jsx";
 import GuestProfile from "./pages/guest/profile.page.jsx";
 import ProfilePage from "./pages/profile.page.jsx";
 import HotelEditForm from "./components/HotelEditForm";
+import BookingPage from './pages/booking.page';
 import PaymentPage from './pages/payment.page';
 import CompletePage from './pages/complete.page';
+import AdminUsers from "./pages/AdminUsersPage";
 
 import { ClerkProvider } from "@clerk/clerk-react";
 
@@ -50,12 +52,13 @@ createRoot(document.getElementById("root")).render(
               {/* Protected Routes - Requires Authentication */}
               <Route element={<ProtectLayout />}>
                 <Route path="/hotels/:_id" element={<HotelDetailsPage />} />
+                <Route path="/hotels/:_id/book" element={<BookingPage />} />
+                <Route path="/booking/payment" element={<PaymentPage />} />
+                <Route path="/booking/complete" element={<CompletePage />} />
                 
                 {/* Profile Routes - Role-based redirect */}
                 <Route path="/profile" element={<ProfilePage />} />
                 <Route path="/guest/profile" element={<GuestProfile />} />
-                <Route path="/booking/payment" element={<PaymentPage />} />
-                <Route path="/booking/complete" element={<CompletePage />} />
                 
                 {/* Admin Only Routes */}
                 <Route element={<AdminProtectLayout />}>
@@ -63,6 +66,7 @@ createRoot(document.getElementById("root")).render(
                   <Route path="/admin/profile" element={<AdminProfile />} />
                   <Route path="/admin/create-hotel" element={<CreateHotelPage />} />
                   <Route path="/admin/edit-hotel/:_id" element={<HotelEditForm />} />
+                  <Route path="/admin/users" element={<AdminUsers />} />
                 </Route>
               </Route>
             </Route>

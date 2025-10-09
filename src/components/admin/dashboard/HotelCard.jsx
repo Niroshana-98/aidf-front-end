@@ -10,7 +10,8 @@ import {
   Phone,
   Users,
   DollarSign,
-  Star
+  Star,
+  Bed
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -44,9 +45,6 @@ export function HotelCard({ hotel, onDelete }) {
     setShowDeleteDialog(false);
   };
 
-  // Calculate occupancy percentage
-  const occupancyRate = ((hotel.totalRooms - hotel.availableRooms) / hotel.totalRooms * 100).toFixed(0);
-
   return (
     <>
       <div className="group relative bg-white border border-gray-200 rounded-xl p-5 hover:shadow-lg transition-all duration-200">
@@ -64,15 +62,6 @@ export function HotelCard({ hotel, onDelete }) {
                 <Hotel className="h-12 w-12 text-gray-400" />
               </div>
             )}
-            {/* Occupancy Badge */}
-            <div className="absolute top-2 right-2">
-              <Badge 
-                variant={occupancyRate > 80 ? "destructive" : occupancyRate > 50 ? "secondary" : "default"}
-                className="text-xs font-semibold"
-              >
-                {occupancyRate}% Full
-              </Badge>
-            </div>
           </div>
 
           {/* Hotel Info */}
@@ -110,12 +99,12 @@ export function HotelCard({ hotel, onDelete }) {
               </div>
 
               <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-2">
-                <div className="bg-green-100 p-1.5 rounded">
-                  <Users className="h-4 w-4 text-green-600" />
+                <div className="bg-purple-100 p-1.5 rounded">
+                  <Bed className="h-4 w-4 text-purple-600" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs text-gray-500">Available</p>
-                  <p className="font-semibold text-green-600">{hotel.availableRooms}</p>
+                  <p className="text-xs text-gray-500">Room Type</p>
+                  <p className="font-semibold text-gray-900 capitalize">{hotel.roomType}</p>
                 </div>
               </div>
 
@@ -149,6 +138,14 @@ export function HotelCard({ hotel, onDelete }) {
               <div className="flex items-center gap-1.5">
                 <Mail className="h-3.5 w-3.5" />
                 <span className="truncate max-w-[200px]">{hotel.email}</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Users className="h-3.5 w-3.5" />
+                <span>Max {hotel.maxGuests} Guests</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Bed className="h-3.5 w-3.5" />
+                <span>{hotel.beds} {hotel.beds === 1 ? 'Bed' : 'Beds'}</span>
               </div>
             </div>
 

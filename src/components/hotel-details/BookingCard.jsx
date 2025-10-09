@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Star } from "lucide-react";
+import { Star, Loader2 } from "lucide-react";
 import DatePicker from "./DatePicker";
 import GuestPicker from "./GuestPicker";
 
@@ -18,6 +18,7 @@ const BookingCard = ({
   calculateSubtotal,
   calculateServiceFee,
   calculateTotal,
+  isLoading = false,
 }) => {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showGuestPicker, setShowGuestPicker] = useState(false);
@@ -63,12 +64,20 @@ const BookingCard = ({
             />
           </div>
 
-          {/* Reserve button */}
+          {/* Continue to Payment button */}
           <Button
             onClick={onReserve}
-            className="w-full h-12 bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white font-semibold rounded-lg mb-4"
+            disabled={!checkInDate || !checkOutDate || isLoading}
+            className="w-full h-12 bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white font-semibold rounded-lg mb-4 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Reserve
+            {isLoading ? (
+              <>
+                <Loader2 className="w-5 h-5 animate-spin mr-2" />
+                Processing...
+              </>
+            ) : (
+              "Continue to Payment"
+            )}
           </Button>
 
           <p className="text-center text-sm text-gray-600 mb-6">

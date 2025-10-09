@@ -1,8 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-// export { getAllHotels, getAllLocations };
-
-// Define a service using a base URL and expected endpoints
 export const api = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({
@@ -23,7 +20,7 @@ export const api = createApi({
       });
     },
   }),
-  tagTypes: ["Hotels", "Locations", "Bookings"],
+  tagTypes: ["Hotels", "Locations", "Bookings", "Users", "Stats"],
   endpoints: (build) => ({
     getAllHotels: build.query({
       query: () => "hotels",
@@ -44,10 +41,6 @@ export const api = createApi({
         body: hotel,
       }),
       invalidatesTags: (result, error, id) => [{ type: "Hotels", id: "LIST" }],
-    }),
-    getAllLocations: build.query({
-      query: () => "locations",
-      providesTags: (result, error, id) => [{ type: "Locations", id: "LIST" }],
     }),
     updateHotel: build.mutation({
       query: ({ id, ...hotel }) => ({
@@ -89,17 +82,18 @@ export const api = createApi({
         method: "POST",
         body: review,
       }),
-      invalidatesTags: (result, error, id) => [
-        { type: "Hotels", id: review.hotelId },
+      invalidatesTags: (result, error, arg) => [
+        { type: "Hotels", id: arg.hotelId },
       ],
     }),
+    // Booking endpoints
     createBooking: build.mutation({
       query: (booking) => ({
         url: "bookings",
         method: "POST",
         body: booking,
       }),
-      invalidatesTags: [{ type: "Bookings", id: "LIST" }],
+      invalidatesTags: [{ type: "Bookings", id: "LIST" }, { type: "Stats", id: "LIST" }],
     }),
     getBookingById: build.query({
       query: (id) => `bookings/${id}`,
@@ -108,6 +102,14 @@ export const api = createApi({
     getUserBookings: build.query({
       query: () => "bookings",
       providesTags: [{ type: "Bookings", id: "LIST" }],
+    }),
+    getAllBookings: build.query({
+      query: () => "bookings/all",
+      providesTags: [{ type: "Bookings", id: "ALL" }],
+    }),
+    checkRoomAvailability: build.query({
+      query: ({ hotelId, checkIn, checkOut }) => 
+        `bookings/availability?hotelId=${hotelId}&checkIn=${checkIn}&checkOut=${checkOut}`,
     }),
     // Payment endpoints
     createCheckoutSession: build.mutation({
@@ -120,11 +122,19 @@ export const api = createApi({
     getCheckoutSessionStatus: build.query({
       query: (sessionId) => `payments/session-status?session_id=${sessionId}`,
     }),
+    // User endpoints
+    getAllClerkUsers: build.query({
+      query: () => "clerk/users", 
+      providesTags: [{ type: "Users", id: "LIST" }],
+    }),
+    // Admin Stats endpoints
+    getAdminStats: build.query({
+      query: () => "admin/stats",
+      providesTags: [{ type: "Stats", id: "LIST" }],
+    }),
   }),
 });
 
-// Export hooks for usage in functional components, which are
-// auto-generated based on the defined endpoints
 export const {
   useGetAllHotelsQuery,
   useGetHotelByIdQuery,
@@ -138,6 +148,10 @@ export const {
   useCreateBookingMutation,
   useGetBookingByIdQuery,
   useGetUserBookingsQuery,
+  useGetAllBookingsQuery,
+  useCheckRoomAvailabilityQuery,
   useCreateCheckoutSessionMutation,
   useGetCheckoutSessionStatusQuery,
+  useGetAllClerkUsersQuery,
+  useGetAdminStatsQuery,
 } = api;

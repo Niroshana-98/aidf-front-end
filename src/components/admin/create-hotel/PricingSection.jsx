@@ -64,10 +64,10 @@ export function PricingSection({ form }) {
                     <Star className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
                     <Input
                       type="number"
-                      step="0.1"
+                      step="1"
                       min="0"
                       max="5"
-                      placeholder="4.5"
+                      placeholder="4"
                       className="pl-9"
                       value={field.value}
                       onChange={(e) => {
@@ -113,6 +113,29 @@ export function PricingSection({ form }) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Beds *</FormLabel>
+                <FormControl>
+                  <Input
+                    type="number"
+                    placeholder="2"
+                    min="1"
+                    value={field.value}
+                    onChange={(e) => {
+                      const val = parseInt(e.target.value);
+                      field.onChange(isNaN(val) ? 1 : val);
+                    }}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="totalRooms"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Total Rooms *</FormLabel>
                 <FormControl>
                   <Input
                     type="number"

@@ -25,6 +25,7 @@ function HotelCard({ hotel, viewMode = "grid" }) {
 
   const handleBookNow = (e) => {
     e.stopPropagation();
+    // Navigate to booking page with date selection
     navigate(`/hotels/${hotel._id}/book`);
   };
 

@@ -1,9 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import AISearch from "./AISearch";
-import { Input } from "@/components/ui/input";
-import { Plus, Sparkles } from "lucide-react";
-// import { useDispatch } from "react-redux";
-// import { submit } from "@/lib/features/searchSlice";
+import { Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const heroImages = [
@@ -18,8 +15,6 @@ const heroImages = [
 ];
 
 export default function Hero() {
-  //   const dispatch = useDispatch();
-
   // Logic for animating slides
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -52,81 +47,58 @@ export default function Hero() {
     return () => clearInterval(intervalId);
   }, [currentSlide, isTransitioning, goToSlide]);
 
-  //   const handleSearch = useCallback(
-  //     (e) => {
-  //       e.preventDefault();
-  //       const searchQuery = e.target.search.value.trim();
-  //       if (!searchQuery) return;
-
-  //       try {
-  //         dispatch(submit(searchQuery));
-  //       } catch (error) {
-  //         console.error("Search failed:", error);
-  //       }
-  //     },
-  //     [dispatch]
-  //   );
-
   return (
-    <div className="relative h-[500px] md:h-[600px] py-3 mx-4 overflow-hidden rounded-3xl bg-black z-0">
+    <div className="relative h-[500px] md:h-[600px] py-3 mx-4 overflow-hidden rounded-3xl bg-black z-0 animate-in fade-in duration-1000">
       {/* Background Images */}
       {heroImages.map((image, index) => (
         <div
           key={index}
           className={cn(
-            "absolute inset-0 bg-cover bg-center transition-opacity duration-500",
-            currentSlide === index ? "opacity-100" : "opacity-0"
+            "absolute inset-0 bg-cover bg-center transition-all duration-700 ease-in-out transform",
+            currentSlide === index 
+              ? "opacity-100 scale-100" 
+              : "opacity-0 scale-95"
           )}
           style={{ backgroundImage: `url(${image})` }}
         >
-          <div className="absolute inset-0 bg-black/40"></div>
+          {/* Enhanced Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/50 to-black/80"></div>
         </div>
       ))}
 
       {/* Hero Content */}
       <div className="relative z-10 flex flex-col items-center text-white justify-center h-full px-4 sm:px-8">
-        <h1 className="text-4xl md:text-6xl font-bold mb-4 text-center">
+        {/* Animated Title */}
+        <h1 className="text-4xl md:text-6xl font-bold mb-4 text-center tracking-tight animate-in slide-in-from-top duration-1000 delay-100">
           Find Your Best Staycation
         </h1>
-        <p className="text-base md:text-lg mb-8 text-center max-w-2xl">
+        
+        {/* Animated Subtitle */}
+        <p className="text-base md:text-lg mb-8 text-center max-w-2xl leading-relaxed animate-in fade-in duration-1000 delay-200">
           Describe your dream destination and experience, and we'll find the
           perfect place for you.
         </p>
 
-        {/* Search Form */}
-        {/* <form onSubmit={handleSearch} className="w-full max-w-md">
-          <div className="relative flex items-center">
-            <div className="relative flex-grow">
-              <Input
-                type="text"
-                name="search"
-                placeholder="Search..." // Short placeholder for mobile
-                className="bg-[#1a1a1a] text-sm sm:text-base text-white placeholder:text-white/70 placeholder:text-sm sm:placeholder:text-base sm:placeholder:content-['Describe_your_destination...'] border-0 rounded-full py-6 pl-4 pr-12 sm:pr-32 w-full transition-all"
-              />
+        {/* Modern Search Container with Animation */}
+        <div className="w-full max-w-md animate-in slide-in-from-bottom duration-1000 delay-300 hover:scale-105 transition-transform">
+          <div className="relative bg-white/10 backdrop-blur-sm rounded-full border border-white/20 p-1 shadow-2xl">
+            <AISearch />
+            {/* Decorative Sparkle Icon */}
+            <div className="absolute -top-2 -right-2 animate-pulse">
+              <Sparkles className="h-6 w-6 text-yellow-300 opacity-80" />
             </div>
-
-            <button
-              type="submit"
-              className="absolute right-2 h-[80%] my-auto bg-black text-white rounded-full px-2 sm:px-4 flex items-center gap-x-2 border-white border-2 hover:bg-white/10 transition-colors"
-            >
-              <Sparkles className="w-4 h-4 fill-white" />
-              <span className="text-sm">AI Search</span>
-            </button>
           </div>
-        </form> */}
-        <AISearch />
+        </div>
 
-        {/* Pagination dots */}
-        <div className="absolute bottom-6 flex space-x-3">
+        {/* Animated Pagination Dots */}
+        <div className="absolute bottom-6 flex space-x-3 animate-in fade-in duration-1000 delay-400">
           {heroImages.map((_, index) => (
             <button
               key={index}
               onClick={() => goToSlide(index)}
               className={cn(
-                "h-3 transition-all rounded-full",
-                currentSlide === index
-                  ? "bg-white w-8"
-                  : "bg-white/50 w-3 hover:bg-white/70"
+                "h-3 w-3 transition-all duration-300 rounded-full bg-white/50 hover:bg-white/80 hover:scale-125 active:scale-110",
+                currentSlide === index && "bg-white w-8 scale-110 animate-pulse"
               )}
               aria-label={`Go to slide ${index + 1}`}
             />

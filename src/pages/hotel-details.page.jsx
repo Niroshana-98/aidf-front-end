@@ -1,13 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import { 
   useGetHotelByIdQuery, 
-  useAddReviewMutation,
-  useCreateBookingMutation 
+  useAddReviewMutation
 } from "@/lib/api";
 import { useUser } from "@clerk/clerk-react";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, Loader2 } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 
 import LoadingSkeleton from "../components/hotel-details/LoadingSkeleton";
 import ErrorDisplay from "../components/hotel-details/ErrorDisplay";
@@ -15,7 +14,6 @@ import SuccessAlert from "../components/hotel-details/SuccessAlert";
 import HotelHeader from "../components/hotel-details/HotelHeader";
 import PhotoGallery from "../components/hotel-details/PhotoGallery";
 import HotelInfo from "../components/hotel-details/HotelInfo";
-import BookingCard from "../components/hotel-details/BookingCard";
 import ReviewsSection from "../components/hotel-details/ReviewsSection";
 
 const HotelDetailsPage = () => {
@@ -23,28 +21,10 @@ const HotelDetailsPage = () => {
   const navigate = useNavigate();
   const { data: hotel, isLoading, isError, error } = useGetHotelByIdQuery(_id);
   const [addReview, { isLoading: isAddReviewLoading }] = useAddReviewMutation();
-  const [createBooking, { isLoading: isCreatingBooking }] = useCreateBookingMutation();
   const { user } = useUser();
 
   // UI State
   const [showSuccess, setShowSuccess] = useState(false);
-
-  // Booking State
-  const [checkInDate, setCheckInDate] = useState(null);
-  const [checkOutDate, setCheckOutDate] = useState(null);
-  const [guests, setGuests] = useState(1);
-  const [nights, setNights] = useState(0);
-
-  // Calculate nights when dates change
-  useEffect(() => {
-    if (checkInDate && checkOutDate) {
-      const diffTime = Math.abs(checkOutDate - checkInDate);
-      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-      setNights(diffDays);
-    } else {
-      setNights(0);
-    }
-  }, [checkInDate, checkOutDate]);
 
   const handleAddReview = async () => {
     try {
@@ -73,37 +53,9 @@ const HotelDetailsPage = () => {
     }
   };
 
-  const handleReserve = async () => {
-    if (!checkInDate || !checkOutDate) {
-      alert("Please select check-in and check-out dates");
-      return;
-    }
-    if (guests < 1 || guests > hotel.maxGuests) {
-      alert(`Please select between 1 and ${hotel.maxGuests} guests`);
-      return;
-    }
-
-    try {
-      // Create booking
-      const booking = await createBooking({
-        hotelId: _id,
-        checkIn: checkInDate.toISOString(),
-        checkOut: checkOutDate.toISOString(),
-        guests: guests,
-        roomNumber: Math.floor(Math.random() * 300) + 100, // Random room number
-      }).unwrap();
-
-      // Navigate to payment page
-      navigate(`/booking/payment?bookingId=${booking._id}`);
-    } catch (error) {
-      console.error("Failed to create booking:", error);
-      alert("Failed to create booking. Please try again.");
-    }
+  const handleBookNow = () => {
+    navigate(`/hotels/${_id}/book`);
   };
-
-  const calculateSubtotal = () => hotel.price * nights;
-  const calculateServiceFee = () => Math.round(calculateSubtotal() * 0.1);
-  const calculateTotal = () => calculateSubtotal() + calculateServiceFee();
 
   if (isLoading) return <LoadingSkeleton />;
   if (isError) return <ErrorDisplay error={error} onBack={() => navigate(-1)} />;
@@ -130,28 +82,28 @@ const HotelDetailsPage = () => {
           onShare={handleShare}
         />
 
-        <div className="grid lg:grid-cols-3 gap-16">
-          <div className="lg:col-span-2">
-            <HotelInfo hotel={hotel} />
+        {/* Book Now CTA */}
+        <div className="my-8 bg-gradient-to-r from-primary to-primary/80 rounded-lg p-6 text-white">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl font-bold mb-2">Ready to Book?</h2>
+              <p className="text-white/90">
+                Starting from <span className="text-3xl font-bold">${hotel.price}</span> per night
+              </p>
+            </div>
+            <Button 
+              onClick={handleBookNow}
+              size="lg"
+              variant="secondary"
+              className="px-8 py-6 text-lg"
+            >
+              Book Now
+            </Button>
           </div>
+        </div>
 
-          <div className="lg:col-span-1">
-            <BookingCard
-              hotel={hotel}
-              checkInDate={checkInDate}
-              checkOutDate={checkOutDate}
-              guests={guests}
-              nights={nights}
-              onCheckInChange={setCheckInDate}
-              onCheckOutChange={setCheckOutDate}
-              onGuestsChange={setGuests}
-              onReserve={handleReserve}
-              calculateSubtotal={calculateSubtotal}
-              calculateServiceFee={calculateServiceFee}
-              calculateTotal={calculateTotal}
-              isLoading={isCreatingBooking}
-            />
-          </div>
+        <div className="grid lg:grid-cols-1 gap-16">
+          <HotelInfo hotel={hotel} />
         </div>
 
         <ReviewsSection
