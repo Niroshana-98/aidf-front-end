@@ -5,7 +5,7 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 export const api = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({
-    baseUrl: BASE_URL +"/",
+    baseUrl: `${BASE_URL}/`,
     prepareHeaders: async (headers) => {
       return new Promise((resolve) => {
         async function checkToken() {
