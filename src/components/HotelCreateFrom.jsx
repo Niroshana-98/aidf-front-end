@@ -89,9 +89,6 @@ export default function HotelCreateForm() {
     phoneNumber: z.string().min(10, {
       message: "Please enter a valid phone number",
     }),
-    phoneNumber: z.string().min(10, {
-      message: "Please enter a valid phone number",
-    }),
     email: z.string().email({
       message: "Please enter a valid email address",
     }),
