@@ -29,9 +29,12 @@ export const api = createApi({
       providesTags: (result, error, id) => [{ type: "Hotels", id: "LIST" }],
     }),
     getHotelsBySearch: build.query({
-      query: (search) => `hotels/search?query=${search}`,
-      providesTags: (result, error, id) => [{ type: "Hotels", search }],
-    }),
+  query: (search) => `hotels/search?query=${search}`,
+  providesTags: (result, error, search) => [
+    { type: "Hotels", id: `SEARCH_${search}` },
+  ],
+}),
+
     getHotelById: build.query({
       query: (id) => `hotels/${id}`,
       providesTags: (result, error, id) => [{ type: "Hotels", id }],

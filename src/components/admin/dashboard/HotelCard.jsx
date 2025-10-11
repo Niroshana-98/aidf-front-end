@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { 
   Hotel, 
-  MoreVertical, 
   Eye, 
   Edit, 
   Trash2,
@@ -15,13 +14,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  DropdownMenuSeparator,
-} from "@/components/ui/dropdown-menu";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -47,47 +39,46 @@ export function HotelCard({ hotel, onDelete }) {
 
   return (
     <>
-      <div className="group relative bg-white border border-gray-200 rounded-xl p-5 hover:shadow-lg transition-all duration-200">
-        <div className="flex flex-col lg:flex-row gap-5">
+      <div className="group relative bg-white border border-gray-200 rounded-xl p-4 sm:p-5 hover:shadow-lg transition-all duration-200">
+        <div className="flex flex-col lg:flex-row gap-4 lg:gap-5">
           {/* Hotel Image */}
-          <div className="relative lg:w-48 lg:h-32 w-full h-48 flex-shrink-0">
+          <div className="relative w-full h-48 lg:w-48 lg:h-32 flex-shrink-0 rounded-lg overflow-hidden">
             {hotel.image ? (
               <img 
                 src={hotel.image} 
                 alt={hotel.name}
-                className="w-full h-full object-cover rounded-lg"
+                className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg flex items-center justify-center">
-                <Hotel className="h-12 w-12 text-gray-400" />
+              <div className="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                <Hotel className="h-10 w-10 text-gray-400" />
               </div>
             )}
           </div>
 
           {/* Hotel Info */}
           <div className="flex-1 min-w-0">
-            <div className="flex items-start justify-between gap-3 mb-3">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
               <div className="flex-1">
-                <h3 className="text-xl font-bold text-gray-900 mb-1">
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 truncate">
                   {hotel.name}
                 </h3>
-                <div className="flex items-center gap-2 text-sm text-gray-600 mb-2">
+                <div className="flex items-center gap-1.5 text-sm text-gray-600">
                   <MapPin className="h-4 w-4 flex-shrink-0" />
-                  <span className="truncate">{hotel.address}, {hotel.city}, {hotel.country}</span>
+                  <span className="truncate">{hotel.address}, {hotel.city}</span>
                 </div>
               </div>
-              
-              {/* Category Badge */}
+
               <Badge 
                 variant="secondary" 
-                className="capitalize bg-gradient-to-r from-purple-100 to-blue-100 text-purple-700 border-0 font-semibold"
+                className="capitalize bg-gradient-to-r from-purple-100 to-blue-100 text-purple-700 border-0 font-semibold w-fit self-start sm:self-auto"
               >
                 {hotel.category}
               </Badge>
             </div>
 
             {/* Stats Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
               <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-2">
                 <div className="bg-blue-100 p-1.5 rounded">
                   <Users className="h-4 w-4 text-blue-600" />
@@ -104,7 +95,7 @@ export function HotelCard({ hotel, onDelete }) {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs text-gray-500">Room Type</p>
-                  <p className="font-semibold text-gray-900 capitalize">{hotel.roomType}</p>
+                  <p className="font-semibold text-gray-900 capitalize truncate">{hotel.roomType}</p>
                 </div>
               </div>
 
@@ -129,15 +120,15 @@ export function HotelCard({ hotel, onDelete }) {
               </div>
             </div>
 
-            {/* Contact Info & Amenities */}
-            <div className="flex flex-wrap items-center gap-4 text-xs text-gray-600 mb-3">
+            {/* Contact Info */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-600 mb-3">
               <div className="flex items-center gap-1.5">
                 <Phone className="h-3.5 w-3.5" />
                 <span>{hotel.phoneNumber}</span>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 truncate">
                 <Mail className="h-3.5 w-3.5" />
-                <span className="truncate max-w-[200px]">{hotel.email}</span>
+                <span className="truncate max-w-[150px] sm:max-w-[250px]">{hotel.email}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Users className="h-3.5 w-3.5" />
@@ -150,48 +141,44 @@ export function HotelCard({ hotel, onDelete }) {
             </div>
 
             {/* Amenities */}
-            {hotel.amenities && hotel.amenities.length > 0 && (
+            {hotel.amenities?.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
-                {hotel.amenities.slice(0, 5).map((amenity, index) => (
-                  <Badge 
-                    key={index} 
-                    variant="outline" 
-                    className="text-xs font-normal bg-white"
-                  >
+                {hotel.amenities.slice(0, 4).map((amenity, index) => (
+                  <Badge key={index} variant="outline" className="text-xs font-normal bg-white">
                     {amenity}
                   </Badge>
                 ))}
-                {hotel.amenities.length > 5 && (
+                {hotel.amenities.length > 4 && (
                   <Badge variant="outline" className="text-xs font-normal bg-white">
-                    +{hotel.amenities.length - 5} more
+                    +{hotel.amenities.length - 4} more
                   </Badge>
                 )}
               </div>
             )}
           </div>
 
-          {/* Actions */}
-          <div className="flex lg:flex-col gap-2 lg:items-end">
-            <Button asChild variant="outline" size="sm" className="flex-1 lg:flex-none">
+          {/* Action Buttons */}
+          <div className="flex flex-col sm:flex-row lg:flex-col gap-2 mt-4 lg:mt-0">
+            <Button asChild variant="outline" size="sm" className="flex-0 p-2">
               <Link to={`/hotels/${hotel._id}`}>
                 <Eye className="mr-2 h-4 w-4" />
-                View
+                <span className="">View</span>
               </Link>
             </Button>
-            <Button asChild variant="outline" size="sm" className="flex-1 lg:flex-none">
+            <Button asChild variant="outline" size="sm" className="flex-0 p-2">
               <Link to={`/admin/edit-hotel/${hotel._id}`}>
                 <Edit className="mr-2 h-4 w-4" />
-                Edit
+                <span className="">Edit</span>
               </Link>
             </Button>
             <Button 
               variant="destructive" 
               size="sm"
-              className="flex-1 lg:flex-none"
+              className="flex-0 p-2"
               onClick={() => setShowDeleteDialog(true)}
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              Delete
+              <span className="">{isDeleting ? "Deleting..." : "Delete"}</span>
             </Button>
           </div>
         </div>

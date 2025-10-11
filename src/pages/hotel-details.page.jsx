@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router";
-import { 
-  useGetHotelByIdQuery, 
-  useAddReviewMutation
-} from "@/lib/api";
+import { motion } from "framer-motion";
+import { useGetHotelByIdQuery, useAddReviewMutation } from "@/lib/api";
 import { useUser } from "@clerk/clerk-react";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft } from "lucide-react";
@@ -16,7 +14,6 @@ import PhotoGallery from "../components/hotel-details/PhotoGallery";
 import HotelInfo from "../components/hotel-details/HotelInfo";
 import ReviewsSection from "../components/hotel-details/ReviewsSection";
 
-
 const HotelDetailsPage = () => {
   const { _id } = useParams();
   const navigate = useNavigate();
@@ -24,7 +21,6 @@ const HotelDetailsPage = () => {
   const [addReview, { isLoading: isAddReviewLoading }] = useAddReviewMutation();
   const { user } = useUser();
 
-  // UI State
   const [showSuccess, setShowSuccess] = useState(false);
 
   const handleAddReview = async () => {
@@ -61,59 +57,106 @@ const HotelDetailsPage = () => {
   if (isLoading) return <LoadingSkeleton />;
   if (isError) return <ErrorDisplay error={error} onBack={() => navigate(-1)} />;
 
+  // Animation variants
+  const fadeUp = {
+    hidden: { opacity: 0, y: 20 },
+    visible: (i = 0) => ({
+      opacity: 1,
+      y: 0,
+      transition: { delay: i * 0.2, duration: 0.5, ease: "easeOut" },
+    }),
+  };
+
   return (
-    <div className="min-h-screen bg-white">
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      className="min-h-screen bg-white dark:bg-background"
+    >
       <SuccessAlert show={showSuccess} onClose={() => setShowSuccess(false)} />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-20 py-6">
-        <Button
-          variant="ghost"
-          onClick={() => navigate(-1)}
-          className="mb-6 hover:bg-gray-100 rounded-full -ml-3"
+      {/* Page Container */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-20 py-4 sm:py-6 md:py-10">
+        {/* Back Button */}
+        <motion.div variants={fadeUp}>
+          <Button
+            variant="ghost"
+            onClick={() => navigate(-1)}
+            className="mb-4 sm:mb-6 hover:bg-muted rounded-full flex items-center gap-2"
+          >
+            <ChevronLeft className="h-5 w-5" />
+            <span className="hidden sm:inline font-medium">Back</span>
+          </Button>
+        </motion.div>
+
+        {/* Header Section */}
+        <motion.div variants={fadeUp} custom={1}>
+          <HotelHeader hotel={hotel} />
+        </motion.div>
+
+        {/* Photo Gallery */}
+        <motion.div variants={fadeUp} custom={2}>
+          <PhotoGallery
+            images={[
+              hotel.image,
+              hotel.image,
+              hotel.image,
+              hotel.image,
+              hotel.image,
+            ]}
+            hotelName={hotel.name}
+            onShare={handleShare}
+          />
+        </motion.div>
+
+        {/* Book Now Section */}
+        <motion.div
+          variants={fadeUp}
+          custom={3}
+          className="my-6 sm:my-10 bg-gradient-to-r from-primary to-primary/80 rounded-2xl p-5 sm:p-8 text-white shadow-md"
         >
-          <ChevronLeft className="h-5 w-5 mr-1" />
-          <span className="font-medium">Back</span>
-        </Button>
-
-        <HotelHeader hotel={hotel} />
-
-        <PhotoGallery
-          images={[hotel.image, hotel.image, hotel.image, hotel.image, hotel.image]}
-          hotelName={hotel.name}
-          onShare={handleShare}
-        />
-
-        {/* Book Now CTA */}
-        <div className="my-8 bg-gradient-to-r from-primary to-primary/80 rounded-lg p-6 text-white">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-2xl font-bold mb-2">Ready to Book?</h2>
-              <p className="text-white/90">
-                Starting from <span className="text-3xl font-bold">${hotel.price}</span> per night
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-0">
+            <div className="text-center sm:text-left">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-2">
+                Ready to Book?
+              </h2>
+              <p className="text-white/90 text-sm sm:text-base">
+                Starting from{" "}
+                <span className="text-3xl sm:text-4xl font-bold">
+                  ${hotel.price}
+                </span>{" "}
+                per night
               </p>
             </div>
-            <Button 
+
+            <Button
               onClick={handleBookNow}
               size="lg"
               variant="secondary"
-              className="px-8 py-6 text-lg"
+              className="w-full sm:w-auto px-6 py-5 sm:py-6 text-lg font-semibold rounded-xl shadow-lg"
             >
               Book Now
             </Button>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="grid lg:grid-cols-1 gap-16">
-          <HotelInfo hotel={hotel} />
-        </div>
+        {/* Info Section */}
+        <motion.div variants={fadeUp} custom={4} className="mt-10">
+          <div className="grid grid-cols-1 lg:grid-cols-1 gap-10">
+            <HotelInfo hotel={hotel} />
+          </div>
+        </motion.div>
 
-        <ReviewsSection
-          hotel={hotel}
-          onAddReview={handleAddReview}
-          isAddReviewLoading={isAddReviewLoading}
-        />
+        {/* Reviews Section */}
+        <motion.div variants={fadeUp} custom={5} className="mt-12 sm:mt-16">
+          <ReviewsSection
+            hotel={hotel}
+            onAddReview={handleAddReview}
+            isAddReviewLoading={isAddReviewLoading}
+          />
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

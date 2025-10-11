@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, MapPin, Users, ChevronRight, Star } from "lucide-react";
+import { Sparkles, MapPin, Users, Star } from "lucide-react";
+import AISearch from "./AISearch";
 
 const heroImages = [
   "https://cf.bstatic.com/xdata/images/hotel/max1280x900/297840629.jpg?k=d20e005d5404a7bea91cb5fe624842f72b27867139c5d65700ab7f69396026ce&o=&hp=1",
@@ -18,7 +19,6 @@ const features = [
 
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [searchValue, setSearchValue] = useState("");
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -56,12 +56,12 @@ export default function Hero() {
             key={i}
             className="absolute w-1 h-1 bg-white/30 rounded-full"
             initial={{
-              x: Math.random() * window.innerWidth,
-              y: window.innerHeight + 100,
+              x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1200),
+              y: typeof window !== 'undefined' ? window.innerHeight + 100 : 800,
             }}
             animate={{
               y: -100,
-              x: Math.random() * window.innerWidth,
+              x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1200),
             }}
             transition={{
               duration: Math.random() * 10 + 15,
@@ -109,34 +109,8 @@ export default function Hero() {
             </p>
           </motion.div>
 
-          {/* Search Box */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="max-w-3xl mx-auto px-2"
-          >
-            <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-500"></div>
-              <div className="relative flex flex-col sm:flex-row items-stretch sm:items-center bg-white rounded-2xl shadow-2xl overflow-hidden">
-                <input
-                  type="text"
-                  value={searchValue}
-                  onChange={(e) => setSearchValue(e.target.value)}
-                  placeholder="Describe your ideal destination..."
-                  className="flex-1 px-5 py-4 text-slate-900 placeholder-slate-400 focus:outline-none text-base sm:text-lg"
-                />
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="sm:m-2 m-3 px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl flex items-center justify-center gap-2 hover:from-blue-700 hover:to-purple-700 transition-all text-sm sm:text-base"
-                >
-                  Search
-                  <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                </motion.button>
-              </div>
-            </div>
-          </motion.div>
+          {/* AI Search Component */}
+          <AISearch />
 
           {/* Features */}
           <motion.div
@@ -171,6 +145,7 @@ export default function Hero() {
             key={idx}
             onClick={() => setCurrentSlide(idx)}
             className="group relative"
+            aria-label={`Go to slide ${idx + 1}`}
           >
             <div
               className={`h-1 rounded-full transition-all duration-300 ${
