@@ -133,6 +133,9 @@ export const api = createApi({
     getAdminStats: build.query({
       query: () => "admin/stats",
       providesTags: [{ type: "Stats", id: "LIST" }],
+      transformResponse: (response) => {
+        return response.data || response;
+      },
     }),
   }),
 });

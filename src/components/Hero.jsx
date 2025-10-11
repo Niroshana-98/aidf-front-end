@@ -1,7 +1,6 @@
-import { useState, useEffect, useCallback } from "react";
-import AISearch from "./AISearch";
-import { Sparkles } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Sparkles, MapPin, Users, ChevronRight, Star } from "lucide-react";
 
 const heroImages = [
   "https://cf.bstatic.com/xdata/images/hotel/max1280x900/297840629.jpg?k=d20e005d5404a7bea91cb5fe624842f72b27867139c5d65700ab7f69396026ce&o=&hp=1",
@@ -9,102 +8,180 @@ const heroImages = [
   "https://cf.bstatic.com/xdata/images/hotel/max1280x900/308797093.jpg?k=3a35a30f15d40ced28afacf4b6ae81ea597a43c90c274194a08738f6e760b596&o=&hp=1",
   "https://cf.bstatic.com/xdata/images/hotel/max1280x900/84555265.jpg?k=ce7c3c699dc591b8fbac1a329b5f57247cfa4d13f809c718069f948a4df78b54&o=&hp=1",
   "https://cf.bstatic.com/xdata/images/hotel/max1280x900/608273980.jpg?k=c7df20ffb25ae52b6a17037dc13f5e15b94a0fe253a9b9d0b656f6376eabec7d&o=&hp=1",
-  "https://cf.bstatic.com/xdata/images/hotel/max1280x900/606303798.jpg?k=514943d0025704b27396faf82af167468d8b50b98f311668f206f79ca36cb53d&o=&hp=1",
-  "https://cf.bstatic.com/xdata/images/hotel/max1280x900/60307464.jpg?k=67ae35316203e2ec82d8e02e0cef883217cce9c436da581528b94ad6dee8e393&o=&hp=1",
-  "https://cf.bstatic.com/xdata/images/hotel/max1280x900/308794596.jpg?k=76bbd047a4f3773844efb15819a637f10fb98671244760fcd69cf26d1073b797&o=&hp=1",
+];
+
+const features = [
+  { icon: MapPin, text: "1000+ Destinations" },
+  { icon: Star, text: "Top Rated" },
+  { icon: Users, text: "2M+ Happy Guests" },
 ];
 
 export default function Hero() {
-  // Logic for animating slides
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-
-  const goToSlide = useCallback(
-    (index) => {
-      if (index === currentSlide || isTransitioning) return;
-      setIsTransitioning(true);
-      setCurrentSlide(index);
-    },
-    [currentSlide, isTransitioning]
-  );
+  const [searchValue, setSearchValue] = useState("");
 
   useEffect(() => {
-    let transitionTimeout;
-    if (isTransitioning) {
-      transitionTimeout = setTimeout(() => setIsTransitioning(false), 500);
-    }
-    return () => clearTimeout(transitionTimeout);
-  }, [isTransitioning]);
-
-  useEffect(() => {
-    let intervalId;
-    if (!isTransitioning) {
-      intervalId = setInterval(() => {
-        const nextSlide = (currentSlide + 1) % heroImages.length;
-        goToSlide(nextSlide);
-      }, 3000);
-    }
-    return () => clearInterval(intervalId);
-  }, [currentSlide, isTransitioning, goToSlide]);
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <div className="relative h-[500px] md:h-[600px] py-3 mx-4 overflow-hidden rounded-3xl bg-black z-0 animate-in fade-in duration-1000">
-      {/* Background Images */}
-      {heroImages.map((image, index) => (
-        <div
-          key={index}
-          className={cn(
-            "absolute inset-0 bg-cover bg-center transition-all duration-700 ease-in-out transform",
-            currentSlide === index 
-              ? "opacity-100 scale-100" 
-              : "opacity-0 scale-95"
-          )}
-          style={{ backgroundImage: `url(${image})` }}
+    <div className="relative flex items-center justify-center overflow-hidden bg-slate-950 rounded-3xl sm:rounded-4xl mx-2 sm:mx-4 mt-4 sm:mt-8 mb-12 sm:mb-16 shadow-2xl min-h-[600px] sm:min-h-[700px]">
+      {/* Background Slides */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentSlide}
+          initial={{ opacity: 0, scale: 1.1 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.95 }}
+          transition={{ duration: 1.2, ease: "easeInOut" }}
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url(${heroImages[currentSlide]})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
         >
-          {/* Enhanced Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/50 to-black/80"></div>
-        </div>
-      ))}
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+        </motion.div>
+      </AnimatePresence>
 
-      {/* Hero Content */}
-      <div className="relative z-10 flex flex-col items-center text-white justify-center h-full px-4 sm:px-8">
-        {/* Animated Title */}
-        <h1 className="text-4xl md:text-6xl font-bold mb-4 text-center tracking-tight animate-in slide-in-from-top duration-1000 delay-100">
-          Find Your Best Staycation
-        </h1>
-        
-        {/* Animated Subtitle */}
-        <p className="text-base md:text-lg mb-8 text-center max-w-2xl leading-relaxed animate-in fade-in duration-1000 delay-200">
-          Describe your dream destination and experience, and we'll find the
-          perfect place for you.
-        </p>
+      {/* Floating Particles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none hidden sm:block">
+        {[...Array(15)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-1 h-1 bg-white/30 rounded-full"
+            initial={{
+              x: Math.random() * window.innerWidth,
+              y: window.innerHeight + 100,
+            }}
+            animate={{
+              y: -100,
+              x: Math.random() * window.innerWidth,
+            }}
+            transition={{
+              duration: Math.random() * 10 + 15,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+          />
+        ))}
+      </div>
 
-        {/* Modern Search Container with Animation */}
-        <div className="w-full max-w-md animate-in slide-in-from-bottom duration-1000 delay-300 hover:scale-105 transition-transform">
-          <div className="relative bg-white/10 backdrop-blur-sm rounded-full border border-white/20 p-1 shadow-2xl">
-            <AISearch />
-            {/* Decorative Sparkle Icon */}
-            <div className="absolute -top-2 -right-2 animate-pulse">
-              <Sparkles className="h-6 w-6 text-yellow-300 opacity-80" />
+      {/* Main Content */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div className="text-center space-y-6 sm:space-y-8">
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="flex justify-center"
+          >
+            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
+              <Sparkles className="w-4 h-4 text-yellow-400" />
+              <span className="text-xs sm:text-sm text-white font-medium">
+                AI-Powered Search
+              </span>
             </div>
-          </div>
-        </div>
+          </motion.div>
 
-        {/* Animated Pagination Dots */}
-        <div className="absolute bottom-6 flex space-x-3 animate-in fade-in duration-1000 delay-400">
-          {heroImages.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => goToSlide(index)}
-              className={cn(
-                "h-3 w-3 transition-all duration-300 rounded-full bg-white/50 hover:bg-white/80 hover:scale-125 active:scale-110",
-                currentSlide === index && "bg-white w-8 scale-110 animate-pulse"
-              )}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
+          {/* Title */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="space-y-3 sm:space-y-4"
+          >
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight px-2">
+              Your Perfect{" "}
+              <span className="block bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                Staycation Awaits
+              </span>
+            </h1>
+            <p className="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto">
+              Discover extraordinary places with intelligent recommendations
+              tailored just for you.
+            </p>
+          </motion.div>
+
+          {/* Search Box */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="max-w-3xl mx-auto px-2"
+          >
+            <div className="relative group">
+              <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-500"></div>
+              <div className="relative flex flex-col sm:flex-row items-stretch sm:items-center bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <input
+                  type="text"
+                  value={searchValue}
+                  onChange={(e) => setSearchValue(e.target.value)}
+                  placeholder="Describe your ideal destination..."
+                  className="flex-1 px-5 py-4 text-slate-900 placeholder-slate-400 focus:outline-none text-base sm:text-lg"
+                />
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="sm:m-2 m-3 px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl flex items-center justify-center gap-2 hover:from-blue-700 hover:to-purple-700 transition-all text-sm sm:text-base"
+                >
+                  Search
+                  <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                </motion.button>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Features */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="flex flex-wrap justify-center gap-4 sm:gap-8 pt-6 sm:pt-8"
+          >
+            {features.map((feature, idx) => (
+              <motion.div
+                key={idx}
+                whileHover={{ y: -3 }}
+                className="flex items-center gap-2 text-white/80 text-sm sm:text-base"
+              >
+                <feature.icon className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
+                <span className="font-medium">{feature.text}</span>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </div>
+
+      {/* Pagination Dots */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.8 }}
+        className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-20"
+      >
+        {heroImages.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => setCurrentSlide(idx)}
+            className="group relative"
+          >
+            <div
+              className={`h-1 rounded-full transition-all duration-300 ${
+                currentSlide === idx
+                  ? "w-10 sm:w-12 bg-white"
+                  : "w-6 sm:w-8 bg-white/40 hover:bg-white/60"
+              }`}
+            ></div>
+          </button>
+        ))}
+      </motion.div>
     </div>
   );
 }

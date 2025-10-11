@@ -86,8 +86,7 @@ const BookingPage = () => {
   };
 
   const calculateSubtotal = () => hotel.price * nights;
-  const calculateServiceFee = () => Math.round(calculateSubtotal() * 0.1);
-  const calculateTotal = () => calculateSubtotal() + calculateServiceFee();
+  const calculateTotal = () => calculateSubtotal();
 
   if (isLoading) {
     return (
@@ -298,7 +297,6 @@ const BookingPage = () => {
               onGuestsChange={setGuests}
               onReserve={handleConfirmBooking}
               calculateSubtotal={calculateSubtotal}
-              calculateServiceFee={calculateServiceFee}
               calculateTotal={calculateTotal}
               isLoading={isCreatingBooking}
             />

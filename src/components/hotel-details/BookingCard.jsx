@@ -16,7 +16,6 @@ const BookingCard = ({
   onGuestsChange,
   onReserve,
   calculateSubtotal,
-  calculateServiceFee,
   calculateTotal,
   isLoading = false,
 }) => {
@@ -93,10 +92,6 @@ const BookingCard = ({
                     ${hotel.price} x {nights} {nights === 1 ? "night" : "nights"}
                   </span>
                   <span className="text-gray-900">${calculateSubtotal()}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="underline text-gray-700">Service fee</span>
-                  <span className="text-gray-900">${calculateServiceFee()}</span>
                 </div>
               </div>
 

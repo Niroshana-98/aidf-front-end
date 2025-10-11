@@ -130,13 +130,7 @@ function Navigation() {
                     >
                       Dashboard
                     </Link>
-                    <Link
-                      to="/admin/create-hotel"
-                      className="text-sm font-medium hover:text-gray-300 transition-colors"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      Create Hotel
-                    </Link>
+                    
                   </>
                 )}
 

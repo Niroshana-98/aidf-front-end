@@ -1,60 +1,86 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { Star, MapPin, ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 
-function HotelCard({ hotel, viewMode = "grid" }) {
+export default function HotelCard({ hotel, viewMode = "grid" }) {
   const navigate = useNavigate();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  
-  // Handle multiple images or single image
+
   const images = Array.isArray(hotel.image) ? hotel.image : [hotel.image];
-  
+
   const handlePrevImage = (e) => {
     e.stopPropagation();
-    setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+    setCurrentImageIndex((prev) =>
+      prev === 0 ? images.length - 1 : prev - 1
+    );
   };
 
   const handleNextImage = (e) => {
     e.stopPropagation();
-    setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+    setCurrentImageIndex((prev) =>
+      prev === images.length - 1 ? 0 : prev + 1
+    );
   };
 
-  const handleViewDetails = () => {
-    navigate(`/hotels/${hotel._id}`);
-  };
-
+  const handleViewDetails = () => navigate(`/hotels/${hotel._id}`);
   const handleBookNow = (e) => {
     e.stopPropagation();
-    // Navigate to booking page with date selection
     navigate(`/hotels/${hotel._id}/book`);
+  };
+
+  // Animation variants
+  const cardVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
+    hover: { scale: 1.02, transition: { duration: 0.2 } },
+  };
+
+  const imageVariants = {
+    enter: { opacity: 0, scale: 1.05 },
+    center: { opacity: 1, scale: 1, transition: { duration: 0.6 } },
+    exit: { opacity: 0, scale: 0.95 },
   };
 
   if (viewMode === "list") {
     return (
-      <div className="flex flex-col md:flex-row gap-4 border rounded-lg overflow-hidden hover:shadow-lg transition-shadow bg-card">
+      <motion.div
+        variants={cardVariants}
+        initial="hidden"
+        animate="visible"
+        whileHover="hover"
+        className="flex flex-col md:flex-row gap-4 border rounded-2xl overflow-hidden bg-card hover:shadow-xl transition-shadow"
+      >
         {/* Image Section */}
-        <div className="relative w-full md:w-80 h-64 md:h-auto flex-shrink-0">
-          <img
+        <div className="relative w-full md:w-80 h-64 md:h-auto flex-shrink-0 overflow-hidden">
+          <motion.img
+            key={currentImageIndex}
             src={images[currentImageIndex]}
             alt={hotel.name}
+            variants={imageVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
             className="w-full h-full object-cover"
           />
-          
+
           {images.length > 1 && (
             <>
               <button
                 onClick={handlePrevImage}
-                className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-1 rounded-full"
+                className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full backdrop-blur-sm shadow"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-5 h-5 text-gray-700" />
               </button>
               <button
                 onClick={handleNextImage}
-                className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-1 rounded-full"
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full backdrop-blur-sm shadow"
               >
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-5 h-5 text-gray-700" />
               </button>
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1">
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1">
                 {images.map((_, idx) => (
                   <div
                     key={idx}
@@ -68,20 +94,20 @@ function HotelCard({ hotel, viewMode = "grid" }) {
           )}
         </div>
 
-        {/* Content Section */}
-        <div className="flex-1 p-4 flex flex-col">
-          <div className="flex-1">
-            <div className="flex items-start justify-between mb-2">
+        {/* Content */}
+        <CardContent className="flex-1 p-5 flex flex-col justify-between">
+          <div>
+            <div className="flex items-start justify-between mb-3">
               <div>
-                <h3 className="text-xl font-bold mb-1">{hotel.name}</h3>
+                <h3 className="text-xl font-semibold tracking-tight">{hotel.name}</h3>
                 <div className="flex items-center gap-1 text-sm text-muted-foreground">
                   <MapPin className="w-4 h-4" />
                   <span>{hotel.location || hotel.city}</span>
                 </div>
               </div>
-              <div className="flex items-center gap-1 bg-primary/10 px-2 py-1 rounded">
+              <div className="flex items-center gap-1 bg-primary/10 px-2 py-1 rounded-lg">
                 <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                <span className="font-semibold">{hotel.rating?.toFixed(1) || "N/A"}</span>
+                <span className="font-medium">{hotel.rating?.toFixed(1) || "N/A"}</span>
               </div>
             </div>
 
@@ -91,7 +117,7 @@ function HotelCard({ hotel, viewMode = "grid" }) {
               </p>
             )}
 
-            {hotel.amenities && hotel.amenities.length > 0 && (
+            {hotel.amenities?.length > 0 && (
               <div className="flex flex-wrap gap-2 mb-3">
                 {hotel.amenities.slice(0, 5).map((amenity, idx) => (
                   <span
@@ -101,64 +127,62 @@ function HotelCard({ hotel, viewMode = "grid" }) {
                     {amenity}
                   </span>
                 ))}
-                {hotel.amenities.length > 5 && (
-                  <span className="text-xs px-2 py-1 bg-muted rounded-full">
-                    +{hotel.amenities.length - 5} more
-                  </span>
-                )}
               </div>
             )}
           </div>
 
-          <div className="flex items-center justify-between pt-3 border-t">
+          <div className="flex items-center justify-between pt-4 border-t">
             <div>
               <span className="text-2xl font-bold">${hotel.price}</span>
               <span className="text-sm text-muted-foreground"> /night</span>
             </div>
             <div className="flex gap-2">
-              <button
-                onClick={handleViewDetails}
-                className="px-4 py-2 border rounded-lg hover:bg-muted transition-colors"
-              >
+              <Button variant="outline" onClick={handleViewDetails}>
                 View Details
-              </button>
-              <button
-                onClick={handleBookNow}
-                className="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
-              >
-                Book Now
-              </button>
+              </Button>
+              <Button onClick={handleBookNow}>Book Now</Button>
             </div>
           </div>
-        </div>
-      </div>
+        </CardContent>
+      </motion.div>
     );
   }
 
-  // Grid View
+  // 🏨 GRID VIEW
   return (
-    <div className="border rounded-lg overflow-hidden hover:shadow-lg transition-shadow bg-card">
-      {/* Image Carousel */}
-      <div className="relative h-56 group">
-        <img
+    <motion.div
+      variants={cardVariants}
+      initial="hidden"
+      animate="visible"
+      whileHover="hover"
+      className="border rounded-2xl overflow-hidden bg-card hover:shadow-xl transition-shadow"
+    >
+      {/* Image */}
+      <div className="relative h-56 group overflow-hidden">
+        <motion.img
+          key={currentImageIndex}
           src={images[currentImageIndex]}
           alt={hotel.name}
+          variants={imageVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
           className="w-full h-full object-cover"
         />
-        
+
         {images.length > 1 && (
           <>
             <button
               onClick={handlePrevImage}
-              className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-5 h-5 text-gray-700" />
             </button>
             <button
               onClick={handleNextImage}
-              className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-5 h-5 text-gray-700" />
             </button>
             <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1">
               {images.map((_, idx) => (
@@ -173,36 +197,27 @@ function HotelCard({ hotel, viewMode = "grid" }) {
           </>
         )}
 
-        <div className="absolute top-2 right-2 flex items-center gap-1 bg-white px-2 py-1 rounded">
+        <div className="absolute top-2 right-2 flex items-center gap-1 bg-white/80 backdrop-blur-sm px-2 py-1 rounded-lg shadow">
           <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-          <span className="font-semibold text-sm">{hotel.rating?.toFixed(1) || "N/A"}</span>
+          <span className="text-sm font-medium">{hotel.rating?.toFixed(1) || "N/A"}</span>
         </div>
       </div>
 
       {/* Content */}
-      <div className="p-4">
-        <h3 className="text-lg font-bold mb-2 line-clamp-1">{hotel.name}</h3>
-        
+      <CardContent className="p-4">
+        <h3 className="text-lg font-semibold mb-1 line-clamp-1">{hotel.name}</h3>
         <div className="flex items-center gap-1 text-sm text-muted-foreground mb-3">
           <MapPin className="w-4 h-4" />
           <span className="line-clamp-1">{hotel.location || hotel.city}</span>
         </div>
 
-        {hotel.amenities && hotel.amenities.length > 0 && (
+        {hotel.amenities?.length > 0 && (
           <div className="flex flex-wrap gap-1 mb-3">
-            {hotel.amenities.slice(0, 3).map((amenity, idx) => (
-              <span
-                key={idx}
-                className="text-xs px-2 py-1 bg-muted rounded-full"
-              >
-                {amenity}
+            {hotel.amenities.slice(0, 3).map((a, idx) => (
+              <span key={idx} className="text-xs px-2 py-1 bg-muted rounded-full">
+                {a}
               </span>
             ))}
-            {hotel.amenities.length > 3 && (
-              <span className="text-xs px-2 py-1 bg-muted rounded-full">
-                +{hotel.amenities.length - 3}
-              </span>
-            )}
           </div>
         )}
 
@@ -214,22 +229,14 @@ function HotelCard({ hotel, viewMode = "grid" }) {
         </div>
 
         <div className="flex gap-2">
-          <button
-            onClick={handleViewDetails}
-            className="flex-1 px-4 py-2 border rounded-lg hover:bg-muted transition-colors text-sm"
-          >
+          <Button variant="outline" className="flex-1" onClick={handleViewDetails}>
             View Details
-          </button>
-          <button
-            onClick={handleBookNow}
-            className="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors text-sm"
-          >
+          </Button>
+          <Button className="flex-1" onClick={handleBookNow}>
             Book Now
-          </button>
+          </Button>
         </div>
-      </div>
-    </div>
+      </CardContent>
+    </motion.div>
   );
 }
-
-export default HotelCard;

@@ -1,7 +1,7 @@
 import { useUser } from '@clerk/clerk-react'
 import { Loader2, User, Hotel, Settings, Package } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs"
 import { useState } from "react"
 import { ProfileSidebar } from "@/components/profile/ProfileSidebar"
 import { OverviewTab } from "@/components/profile/OverviewTab"
@@ -9,6 +9,7 @@ import { BookingsTab } from "@/components/profile/BookingsTab"
 import { ProfileInfoTab } from "@/components/profile/ProfileInfoTab"
 import { SettingsTab } from "@/components/profile/SettingsTab"
 import { useGetUserBookingsQuery } from "@/lib/api"
+import { motion } from "framer-motion";
 
 export default function ProfilePage() {
   const { user, isLoaded } = useUser()
@@ -101,14 +102,26 @@ export default function ProfilePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
-      <div className="relative bg-gradient-to-r from-blue-600 to-purple-600 pb-32 pt-8">
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="container relative mx-auto px-4">
-          <div className="flex items-center justify-start gap-4">
-            <h1 className="text-3xl font-bold text-white mb-6">My Profile</h1>
-          </div>
+      <motion.div
+      initial={{ opacity: 0, y: -50 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1 }}
+      className="relative pb-32 pt-8"
+      style={{
+        backgroundImage: `url('https://rare-gallery.com/uploads/posts/1123506-trees-landscape-lights-forest-mountains-sunset-water-nature-wooden-surface-interior-clouds-hotel-evening-palm-trees-resort-luxury-interior-design-St-Lucia-lighting-scre.jpg')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black/50"></div>
+
+      <div className="container relative mx-auto px-4">
+        <div className="flex items-center justify-start gap-4">
+          <h1 className="text-3xl font-bold text-white mb-6">My Profile</h1>
         </div>
       </div>
+    </motion.div>
 
       <div className="container mx-auto px-4 pb-12">
         <div className="grid gap-6 lg:grid-cols-[320px_1fr] relative -mt-24">

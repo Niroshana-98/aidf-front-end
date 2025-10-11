@@ -7,9 +7,9 @@ export function UsersManagement({ usersData, isLoading }) {
 
   // Filter users based on search query
   const filteredUsers = usersData?.filter((user) => {
-    const searchLower = userSearchQuery.toLowerCase();
+    const searchLower = userSearchQuery.toLowerCase(); 
     const fullName = `${user.firstName} ${user.lastName}`.toLowerCase();
-    const email = user.email?.[0]?.email?.toLowerCase() || "";
+    const email = user.email?.toLowerCase() || "";
     const username = user.username?.toLowerCase() || "";
     
     return fullName.includes(searchLower) || email.includes(searchLower) || username.includes(searchLower);
@@ -126,7 +126,7 @@ export function UsersManagement({ usersData, isLoading }) {
                       <div className="flex items-center gap-3 text-sm">
                         <Mail className="h-4 w-4 text-gray-400 flex-shrink-0" />
                         <span className="text-gray-700 truncate">
-                          {user.email?.[0]?.email || "No email"}
+                          {user.email || "No email"}
                         </span>
                       </div>
 
@@ -212,7 +212,7 @@ export function UsersManagement({ usersData, isLoading }) {
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             <div className="text-sm text-gray-900">
-                              {user.email?.[0]?.email || "No email"}
+                              {user.email || "No email"}
                             </div>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">

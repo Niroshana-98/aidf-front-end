@@ -58,7 +58,7 @@ createRoot(document.getElementById("root")).render(
                 
                 {/* Profile Routes - Role-based redirect */}
                 <Route path="/profile" element={<ProfilePage />} />
-                <Route path="/guest/profile" element={<GuestProfile />} />
+                <Route path="/guest/profile" element={<AdminProfile />} />
                 
                 {/* Admin Only Routes */}
                 <Route element={<AdminProtectLayout />}>

@@ -1,5 +1,4 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { TrendingUp, TrendingDown } from "lucide-react";
 
 export function StatCard({ stat }) {
   const Icon = stat.icon;

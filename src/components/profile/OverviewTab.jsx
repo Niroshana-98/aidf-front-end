@@ -12,8 +12,8 @@ export function OverviewTab({ userName, upcomingBookings, stats }) {
         </CardHeader>
         <CardContent>
           <div className="grid gap-4 md:grid-cols-2">
-            {upcomingBookings.slice(0, 2).map((booking) => (
-              <div key={booking.id} className="rounded-lg border bg-card p-4 hover:shadow-md transition-shadow">
+            {upcomingBookings.slice(0, 4).map((booking, ) => (
+              <div key={booking._id} className="rounded-lg border bg-card p-4 hover:shadow-md transition-shadow">
                 <div className="flex gap-3">
                   <img src={booking.image} alt={booking.hotelName} className="h-16 w-16 rounded-lg object-cover" />
                   <div className="flex-1 min-w-0">

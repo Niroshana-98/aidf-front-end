@@ -16,6 +16,7 @@ import PhotoGallery from "../components/hotel-details/PhotoGallery";
 import HotelInfo from "../components/hotel-details/HotelInfo";
 import ReviewsSection from "../components/hotel-details/ReviewsSection";
 
+
 const HotelDetailsPage = () => {
   const { _id } = useParams();
   const navigate = useNavigate();
