@@ -276,7 +276,7 @@ const CompletePage = () => {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="grid sm:grid-cols-2 gap-3">
+                <div className="grid sm:grid-cols-1 gap-3">
                   <Button 
                     onClick={() => navigate("/")} 
                     size="lg"
@@ -284,15 +284,6 @@ const CompletePage = () => {
                   >
                     <Home className="w-4 h-4 mr-2" />
                     Back to Home
-                  </Button>
-                  <Button 
-                    variant="outline" 
-                    size="lg"
-                    onClick={() => window.print()} 
-                    className="w-full"
-                  >
-                    <Printer className="w-4 h-4 mr-2" />
-                    Print Confirmation
                   </Button>
                 </div>
               </div>

@@ -46,17 +46,24 @@ function CheckoutForm({ bookingId }) {
 
   if (isError) {
     return (
-      <div className="text-center text-red-500 py-6">
-        Error starting checkout: {error?.data?.message || "Please try again later"}
+      <div className="text-center text-red-500 py-6 px-4">
+        <p className="text-sm sm:text-base">
+          Error starting checkout: {error?.data?.message || "Please try again later"}
+        </p>
       </div>
     );
   }
 
   return (
-    <div id="checkout" className="rounded-lg border p-4">
-      <EmbeddedCheckoutProvider stripe={stripePromise} options={options}>
-        <EmbeddedCheckout />
-      </EmbeddedCheckoutProvider>
+    <div 
+      id="checkout" 
+      className="w-full max-w-full overflow-x-hidden"
+    >
+      <div className="-mx-1 sm:mx-0">
+        <EmbeddedCheckoutProvider stripe={stripePromise} options={options}>
+          <EmbeddedCheckout />
+        </EmbeddedCheckoutProvider>
+      </div>
     </div>
   );
 }

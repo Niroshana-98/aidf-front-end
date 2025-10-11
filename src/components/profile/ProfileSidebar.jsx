@@ -17,9 +17,6 @@ export function ProfileSidebar({ user, stats }) {
                   {user.firstName?.[0]}{user.lastName?.[0]}
                 </AvatarFallback>
               </Avatar>
-              <Button size="icon" className="absolute -bottom-1 -right-1 h-8 w-8 rounded-full shadow-lg">
-                <Edit className="h-3 w-3" />
-              </Button>
             </div>
             <h2 className="mt-4 text-xl font-bold">{user.fullName || "Guest User"}</h2>
             {user.primaryEmailAddress?.emailAddress && (

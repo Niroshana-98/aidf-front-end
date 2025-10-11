@@ -1,16 +1,43 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { ChevronRight, Sparkles } from "lucide-react";
-import { useDispatch } from "react-redux";
-import { setQuery } from "@/lib/features/searchSlice";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronRight, Sparkles, X } from "lucide-react";
+import { useDispatch, useSelector } from "react-redux";
+import { setQuery, clearSearch } from "@/lib/features/searchSlice";
 
 export default function AISearch() {
   const dispatch = useDispatch();
+  const { query, isSearchMode } = useSelector((state) => state.search);
   const [value, setValue] = useState("");
+
+  // Sync local value with Redux query
+  useEffect(() => {
+    setValue(query);
+  }, [query]);
+
+  // Handle Escape key to clear search
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape" && isSearchMode) {
+        handleClear();
+      }
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [isSearchMode]);
 
   function handleSearch() {
     if (!value.trim()) return;
     dispatch(setQuery(value));
+    // Scroll to results section
+    const resultsSection = document.getElementById("hotel-listings");
+    if (resultsSection) {
+      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function handleClear() {
+    setValue("");
+    dispatch(clearSearch());
   }
 
   function handleKeyDown(e) {
@@ -40,8 +67,24 @@ export default function AISearch() {
               onChange={(e) => setValue(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Describe your ideal destination..."
-              className="flex-1 pl-12 pr-5 py-4 text-slate-900 placeholder-slate-400 focus:outline-none text-base sm:text-lg"
+              className="flex-1 pl-12 pr-12 py-4 text-slate-900 placeholder-slate-400 focus:outline-none text-base sm:text-lg"
             />
+            
+            {/* Clear button (shows when there's text) */}
+            <AnimatePresence>
+              {value && (
+                <motion.button
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  onClick={handleClear}
+                  className="absolute right-3 p-1 rounded-full hover:bg-slate-100 transition-colors"
+                  aria-label="Clear search"
+                >
+                  <X className="w-5 h-5 text-slate-400 hover:text-slate-600" />
+                </motion.button>
+              )}
+            </AnimatePresence>
           </div>
           
           {/* Search button */}
@@ -56,6 +99,20 @@ export default function AISearch() {
             <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
           </motion.button>
         </div>
+
+        {/* Search mode indicator (shows when in search mode) */}
+        <AnimatePresence>
+          {isSearchMode && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="mt-3 text-center text-sm text-slate-200"
+            >
+              Press <kbd className="px-2 py-1 bg-white/20 rounded border border-white/30">Esc</kbd> to show all hotels
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.div>
   );
