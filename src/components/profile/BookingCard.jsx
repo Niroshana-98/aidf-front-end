@@ -1,4 +1,4 @@
-import { Calendar, MapPin, Hotel, Clock } from "lucide-react"
+import { Calendar, MapPin, Hotel, Clock, User, Mail, Phone } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { useNavigate } from "react-router-dom"
@@ -56,6 +56,32 @@ export function BookingCard({ booking }) {
             </div>
             {getStatusBadge()}
           </div>
+          
+          {/* Customer Info for PAID bookings */}
+          {booking.paymentStatus === "PAID" && (booking.customerName || booking.customerEmail || booking.customerPhone) && (
+            <div className="bg-blue-50 rounded-lg p-3 mb-3 border border-blue-200">
+              <div className="space-y-1">
+                {booking.customerName && (
+                  <p className="text-xs text-gray-700 flex items-center gap-1">
+                    <User className="h-3 w-3" />
+                    <span className="font-medium">Guest:</span> {booking.customerName}
+                  </p>
+                )}
+                {booking.customerEmail && (
+                  <p className="text-xs text-gray-700 flex items-center gap-1">
+                    <Mail className="h-3 w-3" />
+                    <span className="font-medium">Email:</span> {booking.customerEmail}
+                  </p>
+                )}
+                {booking.customerPhone && (
+                  <p className="text-xs text-gray-700 flex items-center gap-1">
+                    <Phone className="h-3 w-3" />
+                    <span className="font-medium">Phone:</span> {booking.customerPhone}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
           
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
             <div className="flex items-center gap-2">

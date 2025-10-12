@@ -16,7 +16,7 @@ import { store } from "./lib/store";
 import AdminProtectLayout from "./layouts/admin-protect.layout.jsx";
 import CreateHotelPage from "./pages/admin/create-hotel.page.jsx";
 import AdminDashboard from "./pages/admin/dashboard.page.jsx";
-import AdminProfile from "./pages/admin/profile.page.jsx";
+//import AdminProfile from "./pages/admin/profile.page.jsx";
 import GuestProfile from "./pages/guest/profile.page.jsx";
 import ProfilePage from "./pages/profile.page.jsx";
 import HotelEditForm from "./components/HotelEditForm";
@@ -58,12 +58,10 @@ createRoot(document.getElementById("root")).render(
                 
                 {/* Profile Routes - Role-based redirect */}
                 <Route path="/profile" element={<ProfilePage />} />
-                <Route path="/guest/profile" element={<AdminProfile />} />
                 
                 {/* Admin Only Routes */}
                 <Route element={<AdminProtectLayout />}>
                   <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                  <Route path="/admin/profile" element={<AdminProfile />} />
                   <Route path="/admin/create-hotel" element={<CreateHotelPage />} />
                   <Route path="/admin/edit-hotel/:_id" element={<HotelEditForm />} />
                   <Route path="/admin/users" element={<AdminUsers />} />

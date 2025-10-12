@@ -22,7 +22,7 @@ export const api = createApi({
       });
     },
   }),
-  tagTypes: ["Hotels", "Locations", "Bookings", "Users", "Stats"],
+  tagTypes: ["Hotels", "Locations", "Bookings", "Users", "Stats", "Reviews"],
   endpoints: (build) => ({
     getAllHotels: build.query({
       query: () => "hotels",
@@ -88,7 +88,14 @@ export const api = createApi({
         body: review,
       }),
       invalidatesTags: (result, error, arg) => [
+        { type: "Reviews", id: arg.hotelId },
         { type: "Hotels", id: arg.hotelId },
+      ],
+    }),
+    getReviewsForHotel: build.query({
+      query: (hotelId) => `reviews/hotel/${hotelId}`,
+      providesTags: (result, error, hotelId) => [
+        { type: "Reviews", id: hotelId },
       ],
     }),
     // Booking endpoints
@@ -153,6 +160,7 @@ export const {
   useAddLocationMutation,
   useGetAllLocationsQuery,
   useAddReviewMutation,
+  useGetReviewsForHotelQuery,
   useCreateBookingMutation,
   useGetBookingByIdQuery,
   useGetUserBookingsQuery,

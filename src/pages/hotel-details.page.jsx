@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import { motion } from "framer-motion";
-import { useGetHotelByIdQuery, useAddReviewMutation } from "@/lib/api";
+import { 
+  useGetHotelByIdQuery, 
+  useAddReviewMutation,
+  useGetReviewsForHotelQuery 
+} from "@/lib/api";
 import { useUser } from "@clerk/clerk-react";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft } from "lucide-react";
@@ -17,23 +21,42 @@ import ReviewsSection from "../components/hotel-details/ReviewsSection";
 const HotelDetailsPage = () => {
   const { _id } = useParams();
   const navigate = useNavigate();
-  const { data: hotel, isLoading, isError, error } = useGetHotelByIdQuery(_id);
-  const [addReview, { isLoading: isAddReviewLoading }] = useAddReviewMutation();
   const { user } = useUser();
 
+  const { 
+    data: hotel, 
+    isLoading, 
+    isError, 
+    error 
+  } = useGetHotelByIdQuery(_id);
+
+  const { 
+    data: reviews = [], 
+    isLoading: reviewsLoading,
+    refetch: refetchReviews
+  } = useGetReviewsForHotelQuery(_id, {
+    skip: !_id,
+  });
+
+  const [addReview, { isLoading: isAddReviewLoading }] = useAddReviewMutation();
   const [showSuccess, setShowSuccess] = useState(false);
 
-  const handleAddReview = async () => {
+  const handleAddReview = async (reviewData) => {
     try {
       await addReview({
         hotelId: _id,
-        comment: "This is a test review",
-        rating: 5,
+        comment: reviewData.comment,
+        rating: reviewData.rating,
       }).unwrap();
+
       setShowSuccess(true);
       setTimeout(() => setShowSuccess(false), 3000);
+      
+      // Refetch reviews to show the new one
+      refetchReviews();
     } catch (error) {
       console.error("Failed to add review:", error);
+      throw error;
     }
   };
 
@@ -151,8 +174,10 @@ const HotelDetailsPage = () => {
         <motion.div variants={fadeUp} custom={5} className="mt-12 sm:mt-16">
           <ReviewsSection
             hotel={hotel}
+            reviews={reviews}
             onAddReview={handleAddReview}
             isAddReviewLoading={isAddReviewLoading}
+            onReviewAdded={refetchReviews}
           />
         </motion.div>
       </div>

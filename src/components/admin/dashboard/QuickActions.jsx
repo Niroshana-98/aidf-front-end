@@ -23,24 +23,6 @@ export function QuickActions() {
             Add New Hotel
           </Link>
         </Button>
-        <Button asChild variant="outline" className="w-full justify-start">
-          <Link to="/admin/bookings">
-            <Calendar className="mr-2 h-4 w-4" />
-            Manage Bookings
-          </Link>
-        </Button>
-        <Button asChild variant="outline" className="w-full justify-start">
-          <Link to="/admin/rooms">
-            <BedDouble className="mr-2 h-4 w-4" />
-            Manage Rooms
-          </Link>
-        </Button>
-        <Button asChild variant="outline" className="w-full justify-start">
-          <Link to="/admin/users">
-            <Users className="mr-2 h-4 w-4" />
-            View All Guests
-          </Link>
-        </Button>
       </CardContent>
     </Card>
   );

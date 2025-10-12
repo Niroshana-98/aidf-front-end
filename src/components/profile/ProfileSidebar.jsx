@@ -72,35 +72,6 @@ export function ProfileSidebar({ user, stats }) {
           </div>
         </CardContent>
       </Card>
-
-      <Card className="shadow-lg border-0 hidden lg:block">
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base">Quick Actions</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-1">
-          <Button variant="ghost" className="w-full justify-between h-9">
-            <span className="flex items-center gap-2 text-sm">
-              <UserIcon className="h-4 w-4" />
-              Edit Profile
-            </span>
-            <ChevronRight className="h-4 w-4" />
-          </Button>
-          <Button variant="ghost" className="w-full justify-between h-9">
-            <span className="flex items-center gap-2 text-sm">
-              <Bell className="h-4 w-4" />
-              Notifications
-            </span>
-            <ChevronRight className="h-4 w-4" />
-          </Button>
-          <Button variant="ghost" className="w-full justify-between h-9">
-            <span className="flex items-center gap-2 text-sm">
-              <Shield className="h-4 w-4" />
-              Security
-            </span>
-            <ChevronRight className="h-4 w-4" />
-          </Button>
-        </CardContent>
-      </Card>
     </aside>
   )
 }

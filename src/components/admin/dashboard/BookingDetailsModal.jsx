@@ -15,6 +15,7 @@ import {
   Users,
   ArrowRight,
   Info,
+  Phone,
 } from "lucide-react";
 import {
   Dialog,
@@ -27,12 +28,13 @@ import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
-  const userName =
-    user?.firstName && user?.lastName
-      ? `${user.firstName} ${user.lastName}`
-      : user?.firstName || "Guest";
-
-  const userInitials = userName
+  // Use customer details from booking if available, otherwise fall back to user
+  const displayName = booking.customerName || 
+    (user?.firstName && user?.lastName ? `${user.firstName} ${user.lastName}` : user?.firstName || "Guest");
+  
+  const displayEmail = booking.customerEmail || user?.email || "No email provided";
+  
+  const userInitials = displayName
     .split(" ")
     .map((n) => n[0])
     .join("")
@@ -40,7 +42,7 @@ export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
 
   const userImage =
     user?.imageUrl ||
-    `https://api.dicebear.com/7.x/avataaars/svg?seed=${userName}`;
+    `https://api.dicebear.com/7.x/avataaars/svg?seed=${displayName}`;
 
   const checkInDate = new Date(booking.checkIn);
   const checkOutDate = new Date(booking.checkOut);
@@ -124,7 +126,7 @@ export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
 
               <div className="flex items-start gap-4">
                 <Avatar className="w-16 h-16 border-2 border-white shadow-lg">
-                  <AvatarImage src={userImage} alt={userName} />
+                  <AvatarImage src={userImage} alt={displayName} />
                   <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-semibold">
                     {userInitials}
                   </AvatarFallback>
@@ -132,18 +134,93 @@ export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
 
                 <div className="flex-1 space-y-2">
                   <p className="font-semibold text-lg text-gray-900">
-                    {userName}
+                    {displayName}
                   </p>
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2 text-sm text-gray-600">
                       <Mail className="w-4 h-4 text-gray-400" />
-                      <span>{user?.email || "No email provided"}</span>
+                      <span>{displayEmail}</span>
                     </div>
+                    {booking.customerPhone && (
+                      <div className="flex items-center gap-2 text-sm text-gray-600">
+                        <Phone className="w-4 h-4 text-gray-400" />
+                        <span>{booking.customerPhone}</span>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
+          {/* Contact Details Card (if payment is completed) */}
+          {isPaid && (booking.customerName || booking.customerEmail || booking.customerPhone) && (
+            <div className="relative overflow-hidden rounded-xl border border-indigo-200 bg-gradient-to-br from-indigo-50 to-white p-5">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full -mr-16 -mt-16" />
+              <div className="relative">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="p-2 bg-indigo-100 rounded-lg">
+                    <CheckCircle className="w-4 h-4 text-indigo-600" />
+                  </div>
+                  <h3 className="font-semibold text-gray-900">Verified Contact Details</h3>
+                  <Badge className="ml-auto bg-indigo-100 text-indigo-700 hover:bg-indigo-200">
+                    From Payment
+                  </Badge>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-1">
+                  {booking.customerName && (
+                    <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-indigo-100">
+                      <div className="p-2 bg-indigo-50 rounded-lg">
+                        <User className="w-4 h-4 text-indigo-600" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs text-gray-500 font-medium">Full Name</p>
+                        <p className="text-sm font-semibold text-gray-900 truncate">
+                          {booking.customerName}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {booking.customerEmail && (
+                    <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-indigo-100">
+                      <div className="p-2 bg-indigo-50 rounded-lg">
+                        <Mail className="w-4 h-4 text-indigo-600" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs text-gray-500 font-medium">Email Address</p>
+                        <p className="text-sm font-semibold text-gray-900 truncate">
+                          {booking.customerEmail}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {booking.customerPhone && (
+                    <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-indigo-100">
+                      <div className="p-2 bg-indigo-50 rounded-lg">
+                        <Phone className="w-4 h-4 text-indigo-600" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs text-gray-500 font-medium">Phone Number</p>
+                        <p className="text-sm font-semibold text-gray-900 truncate">
+                          {booking.customerPhone}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-3 p-3 bg-indigo-50 rounded-lg border border-indigo-100">
+                  <p className="text-xs text-indigo-700 flex items-center gap-1.5">
+                    <Info className="w-3.5 h-3.5" />
+                    These details were verified during payment checkout
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Hotel & Room Information */}
           <div className="grid gap-4 sm:grid-cols-2">

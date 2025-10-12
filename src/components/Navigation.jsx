@@ -2,48 +2,51 @@ import { Button } from "@/components/ui/button";
 import { SignedIn, SignedOut, UserButton, useUser } from "@clerk/clerk-react";
 import { Globe, Menu, X } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 function Navigation() {
-  // Get current user data from Clerk to check role
   const { user } = useUser();
-  
-  // State for mobile menu toggle
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  // Check if user has admin role
   const isAdmin = user?.publicMetadata?.role === "admin";
+
+  // Get current path
+  const location = useLocation();
+  const currentPath = location.pathname;
+
+  // Helper function to apply active link color
+  const getLinkClass = (path) =>
+    `transition-colors text-sm ${
+      currentPath === path
+        ? "text-blue-400 font-semibold" // ✅ Active link color
+        : "hover:text-gray-300 text-white"
+    }`;
 
   return (
     <nav className="z-50 bg-black/90 backdrop-blur-md flex items-center justify-between px-4 sm:px-6 text-white py-3 rounded-full mx-4 my-3 relative">
       {/* Left side - Logo and Desktop Navigation */}
       <div className="flex items-center space-x-8">
         <Link to="/" className="text-xl font-bold">
-          <img 
-    src="/logo.png" 
-    alt="ASPIRO Logo" 
-    className="w-auto h-10 transform group-hover:scale-105 transition-transform duration-200"
-  />
+          <img
+            src="/logo.png"
+            alt="ASPIRO Logo"
+            className="w-auto h-10 transform group-hover:scale-105 transition-transform duration-200"
+          />
         </Link>
-        
+
         {/* Desktop Navigation Links */}
         <div className="hidden md:flex space-x-6">
-          <Link to="/" className="transition-colors text-sm hover:text-gray-300">
+          <Link to="/" className={getLinkClass("/")}>
             Home
           </Link>
-          
-          {/* Admin-only navigation links */}
+
+          <Link to="/hotels" className={getLinkClass("/hotels")}>
+            Hotels
+          </Link>
+
           {isAdmin && (
-            <>
-              <Link to="/admin/dashboard" className="transition-colors text-sm hover:text-gray-300">
-                Dashboard
-              </Link>
-              {/*
-              <Link to="/admin/create-hotel" className="transition-colors text-sm hover:text-gray-300">
-                Create Hotel
-              </Link>
-              */}
-            </>
+            <Link to="/admin/dashboard" className={getLinkClass("/admin/dashboard")}>
+              Dashboard
+            </Link>
           )}
         </div>
       </div>
@@ -56,7 +59,7 @@ function Navigation() {
           EN
         </Button>
 
-        {/* Authentication Buttons - Shown when user is not signed in */}
+        {/* Signed Out */}
         <SignedOut>
           <Button
             variant="ghost"
@@ -75,7 +78,7 @@ function Navigation() {
           </Button>
         </SignedOut>
 
-        {/* User Profile - Shown when user is signed in */}
+        {/* Signed In */}
         <SignedIn>
           <UserButton />
           <Button
@@ -87,21 +90,15 @@ function Navigation() {
           </Button>
         </SignedIn>
 
-        {/* Mobile Menu Toggle Button */}
+        {/* Mobile Menu Toggle */}
         <div className="relative md:hidden">
           <Button
             variant="ghost"
             size="icon"
             className="relative z-20"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-expanded={isMenuOpen}
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           >
-            {isMenuOpen ? (
-              <X className="h-5 w-5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
+            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
 
           {/* Mobile Dropdown Menu */}
@@ -111,43 +108,39 @@ function Navigation() {
               style={{ top: "calc(100% + 8px)" }}
             >
               <div className="flex flex-col space-y-3 py-2">
-                {/* Home Link */}
                 <Link
                   to="/"
-                  className="text-sm font-medium hover:text-gray-300 transition-colors"
+                  className={getLinkClass("/")}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   Home
                 </Link>
 
-                {/* Admin-only links for mobile */}
+                <Link
+                  to="/hotels"
+                  className={getLinkClass("/hotels")}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Hotels
+                </Link>
+
                 {isAdmin && (
-                  <>
-                    <Link
-                      to="/admin/dashboard"
-                      className="text-sm font-medium hover:text-gray-300 transition-colors"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      Dashboard
-                    </Link>
-                    
-                  </>
+                  <Link
+                    to="/admin/dashboard"
+                    className={getLinkClass("/admin/dashboard")}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Dashboard
+                  </Link>
                 )}
 
-                {/* Divider */}
                 <div className="h-px bg-white/20 my-1"></div>
 
-                {/* Language Selector - Mobile */}
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="justify-start h-8 px-2"
-                >
+                <Button variant="ghost" size="sm" className="justify-start h-8 px-2">
                   <Globe className="h-4 w-4 mr-2" />
                   EN
                 </Button>
 
-                {/* Authentication Links - Mobile (Signed Out) */}
                 <SignedOut>
                   <Link
                     to="/sign-in"
@@ -166,7 +159,6 @@ function Navigation() {
                   </Button>
                 </SignedOut>
 
-                {/* Account Link - Mobile (Signed In) */}
                 <SignedIn>
                   <Button
                     size="sm"

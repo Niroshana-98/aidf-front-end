@@ -1,34 +1,71 @@
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useGetCheckoutSessionStatusQuery } from "@/lib/api";
+import { useGetReviewsForHotelQuery, useAddReviewMutation } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { 
   CheckCircle, 
-  Loader2, 
   XCircle, 
   Calendar,
   Users,
   DoorOpen,
   MapPin,
   Mail,
-  Download,
   Home,
-  Printer,
   Sparkles,
   Shield,
   Clock,
-  AlertCircle
+  AlertCircle,
+  Phone,
+  User,
+  Star,
+  Send
 } from "lucide-react";
+import { useState } from "react";
 
 const CompletePage = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const sessionId = searchParams.get("session_id");
+  const [rating, setRating] = useState(0);
+  const [comment, setComment] = useState("");
+  const [hoveredRating, setHoveredRating] = useState(0);
 
   const { data, isLoading, isError } = useGetCheckoutSessionStatusQuery(sessionId, {
     skip: !sessionId,
   });
+
+  const [addReview, { isLoading: isSubmittingReview }] = useAddReviewMutation();
+
+  // Fetch reviews once we have hotel data
+  const hotelId = data?.hotel?._id;
+  const { data: reviews, isLoading: reviewsLoading } = useGetReviewsForHotelQuery(hotelId, {
+    skip: !hotelId,
+  });
+
+  const handleSubmitReview = async (e) => {
+    e.preventDefault();
+    if (!rating || !comment.trim()) {
+      alert("Please provide both rating and comment");
+      return;
+    }
+
+    try {
+      await addReview({
+        rating,
+        comment,
+        hotelId,
+      }).unwrap();
+      
+      setRating(0);
+      setComment("");
+      alert("Review submitted successfully!");
+    } catch (error) {
+      console.error("Failed to submit review:", error);
+      alert("Failed to submit review. Please try again.");
+    }
+  };
 
   // Loading Skeleton
   const LoadingSkeleton = () => (
@@ -96,12 +133,16 @@ const CompletePage = () => {
     );
   }
 
-  const { booking, hotel, status, customer_email, paymentStatus } = data;
+  const { booking, hotel, paymentStatus } = data;
 
-  if (status === "complete" && paymentStatus === "PAID") {
+  if (paymentStatus === "PAID") {
     const checkInDate = new Date(booking.checkIn);
     const checkOutDate = new Date(booking.checkOut);
     const nights = Math.ceil((checkOutDate - checkInDate) / (1000 * 60 * 60 * 24));
+
+    const averageRating = reviews && reviews.length > 0
+      ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
+      : 0;
 
     return (
       <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 py-12 px-4">
@@ -123,20 +164,22 @@ const CompletePage = () => {
           </div>
 
           {/* Email Confirmation Banner */}
-          <Card className="mb-6 border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-center text-sm md:text-base">
-                <Mail className="w-5 h-5 text-green-600 mr-2 flex-shrink-0" />
-                <p className="text-gray-700">
-                  Confirmation email sent to{" "}
-                  <span className="font-semibold text-green-700">{customer_email}</span>
-                </p>
-              </div>
-            </CardContent>
-          </Card>
+          {booking.customerEmail && (
+            <Card className="mb-6 border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-center text-sm md:text-base">
+                  <Mail className="w-5 h-5 text-green-600 mr-2 flex-shrink-0" />
+                  <p className="text-gray-700">
+                    Confirmation email sent to{" "}
+                    <span className="font-semibold text-green-700">{booking.customerEmail}</span>
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Main Content Card */}
-          <Card className="shadow-xl border-0 overflow-hidden">
+          <Card className="shadow-xl border-0 overflow-hidden mb-6">
             <CardContent className="p-0">
               {/* Hotel Header with Image */}
               <div className="relative h-48 bg-gradient-to-r from-blue-600 to-purple-600">
@@ -173,6 +216,39 @@ const CompletePage = () => {
                   <Sparkles className="w-5 h-5 text-purple-600 mr-2" />
                   <h3 className="text-xl font-semibold">Your Booking Details</h3>
                 </div>
+
+                {/* Guest Information Section */}
+                {(booking.customerName || booking.customerEmail || booking.customerPhone) && (
+                  <div className="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-xl p-5 border border-indigo-200 mb-6">
+                    <div className="flex items-center text-indigo-700 mb-4">
+                      <User className="w-5 h-5 mr-2" />
+                      <span className="text-sm font-semibold uppercase tracking-wide">Guest Information</span>
+                    </div>
+                    <div className="space-y-2">
+                      {booking.customerName && (
+                        <div className="flex items-center text-gray-700">
+                          <User className="w-4 h-4 mr-2 text-indigo-600" />
+                          <span className="text-sm font-medium mr-2">Name:</span>
+                          <span className="text-sm">{booking.customerName}</span>
+                        </div>
+                      )}
+                      {booking.customerEmail && (
+                        <div className="flex items-center text-gray-700">
+                          <Mail className="w-4 h-4 mr-2 text-indigo-600" />
+                          <span className="text-sm font-medium mr-2">Email:</span>
+                          <span className="text-sm">{booking.customerEmail}</span>
+                        </div>
+                      )}
+                      {booking.customerPhone && (
+                        <div className="flex items-center text-gray-700">
+                          <Phone className="w-4 h-4 mr-2 text-indigo-600" />
+                          <span className="text-sm font-medium mr-2">Phone:</span>
+                          <span className="text-sm">{booking.customerPhone}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
                   {/* Check-in */}
@@ -276,7 +352,15 @@ const CompletePage = () => {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="grid sm:grid-cols-1 gap-3">
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <Button 
+                    onClick={() => navigate("/profile")} 
+                    variant="outline"
+                    size="lg"
+                    className="w-full"
+                  >
+                    Back to Profile
+                  </Button>
                   <Button 
                     onClick={() => navigate("/")} 
                     size="lg"
@@ -289,6 +373,124 @@ const CompletePage = () => {
               </div>
             </CardContent>
           </Card>
+
+          {/* Reviews Section */}
+          <div className="space-y-6">
+            {/* Reviews Header with Average Rating */}
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-2xl font-bold text-gray-900 flex items-center">
+                <Star className="w-6 h-6 text-yellow-400 mr-2 fill-yellow-400" />
+                Hotel Reviews
+              </h3>
+              {reviews && reviews.length > 0 && (
+                <div className="text-right">
+                  <div className="text-3xl font-bold text-gray-900">{averageRating}</div>
+                  <p className="text-sm text-gray-600">{reviews.length} reviews</p>
+                </div>
+              )}
+            </div>
+
+            {/* Add Review Form */}
+            <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100">
+              <CardContent className="p-6">
+                <h4 className="text-lg font-semibold mb-4 text-gray-900">Share Your Experience</h4>
+                <form onSubmit={handleSubmitReview} className="space-y-4">
+                  {/* Star Rating */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Your Rating
+                    </label>
+                    <div className="flex gap-2">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setRating(star)}
+                          onMouseEnter={() => setHoveredRating(star)}
+                          onMouseLeave={() => setHoveredRating(0)}
+                          className="transition-transform hover:scale-110"
+                        >
+                          <Star
+                            className={`w-8 h-8 ${
+                              star <= (hoveredRating || rating)
+                                ? "fill-yellow-400 text-yellow-400"
+                                : "text-gray-300"
+                            }`}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Comment */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Your Review
+                    </label>
+                    <textarea
+                      value={comment}
+                      onChange={(e) => setComment(e.target.value)}
+                      placeholder="Tell us about your stay..."
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                      rows={4}
+                    />
+                  </div>
+
+                  {/* Submit Button */}
+                  <Button
+                    type="submit"
+                    disabled={isSubmittingReview || !rating || !comment.trim()}
+                    className="w-full"
+                  >
+                    <Send className="w-4 h-4 mr-2" />
+                    {isSubmittingReview ? "Submitting..." : "Submit Review"}
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+
+            {/* Reviews List */}
+            <div className="space-y-4">
+              {reviewsLoading ? (
+                <div className="space-y-4">
+                  {[1, 2, 3].map((i) => (
+                    <Skeleton key={i} className="h-32 w-full rounded-lg" />
+                  ))}
+                </div>
+              ) : reviews && reviews.length > 0 ? (
+                reviews.map((review) => (
+                  <Card key={review._id} className="border-gray-200">
+                    <CardContent className="p-6">
+                      <div className="flex items-start justify-between mb-3">
+                        <div className="flex gap-1">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <Star
+                              key={star}
+                              className={`w-4 h-4 ${
+                                star <= review.rating
+                                  ? "fill-yellow-400 text-yellow-400"
+                                  : "text-gray-300"
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <span className="text-xs text-gray-500">
+                          {new Date(review.createdAt || Date.now()).toLocaleDateString()}
+                        </span>
+                      </div>
+                      <p className="text-gray-700">{review.comment}</p>
+                    </CardContent>
+                  </Card>
+                ))
+              ) : (
+                <Card className="border-gray-200 bg-gray-50">
+                  <CardContent className="p-6 text-center">
+                    <p className="text-gray-600">No reviews yet. Be the first to review!</p>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          </div>
 
           {/* Additional Info Cards */}
           <div className="grid md:grid-cols-2 gap-4 mt-6">
