@@ -132,27 +132,6 @@ or with yarn:
 yarn preview
 ```
 
-## Project Structure
-
-```
-project-root/
-├── src/
-│   ├── components/          # Reusable React components
-│   ├── pages/               # Page components
-│   ├── hooks/               # Custom React hooks
-│   ├── utils/               # Utility functions
-│   ├── assets/              # Images, fonts, static files
-│   ├── styles/              # Global CSS and Tailwind config
-│   ├── App.jsx              # Main application component
-│   └── main.jsx             # Application entry point
-├── public/                  # Public static assets
-├── .env                     # Environment variables (create this file)
-├── vite.config.js           # Vite configuration
-├── tailwind.config.js       # Tailwind CSS configuration
-├── package.json             # Project dependencies and scripts
-└── README.md                # This file
-```
-
 ## Getting Started with Development
 
 1. Familiarize yourself with the project structure
