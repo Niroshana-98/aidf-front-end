@@ -49,7 +49,7 @@ Ensure you have the following installed on your system:
 
 ```bash
 git clone https://github.com/Niroshana-98/aidf-front-end
-cd <your-project-directory>
+cd aidf-5-front-end
 ```
 
 ### Step 2: Install Dependencies
