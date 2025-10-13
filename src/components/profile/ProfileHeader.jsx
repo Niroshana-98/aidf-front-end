@@ -13,7 +13,7 @@ export function ProfileHeader() {
           <Button
             variant="ghost"
             className="text-white hover:bg-white/20"
-            onClick={() => navigate(-1)} // goes to previous page
+            onClick={() => navigate(-1)} 
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Go Back

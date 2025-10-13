@@ -8,6 +8,7 @@ export function useFilteredHotels({
   selectedStars,
   selectedAmenities,
   minGuestRating,
+  minCustomerRating,
 }) {
   // Get all unique amenities from hotels
   const allAmenities = useMemo(() => {
@@ -18,6 +19,13 @@ export function useFilteredHotels({
     });
     return Array.from(amenitiesSet);
   }, [hotels]);
+
+  // Helper function to calculate average review rating
+  const getAverageReviewRating = (reviews) => {
+    if (!reviews || reviews.length === 0) return 0;
+    const sum = reviews.reduce((acc, review) => acc + review.rating, 0);
+    return sum / reviews.length;
+  };
 
   // Filter and sort hotels
   const filteredAndSortedHotels = useMemo(() => {
@@ -40,7 +48,7 @@ export function useFilteredHotels({
       hotel => hotel.price >= priceRange.min && hotel.price <= priceRange.max
     );
 
-    // Star rating filter
+    // Hotel star rating filter
     if (selectedStars.length > 0) {
       filtered = filtered.filter(hotel => {
         const hotelStars = Math.floor(hotel.rating || 0);
@@ -55,9 +63,17 @@ export function useFilteredHotels({
       );
     }
 
-    // Guest rating filter
+    // Guest/Hotel rating filter (existing)
     if (minGuestRating > 0) {
       filtered = filtered.filter(hotel => (hotel.rating || 0) >= minGuestRating);
+    }
+
+    // CUSTOMER REVIEW RATING FILTER (NEW)
+    if (minCustomerRating > 0) {
+      filtered = filtered.filter(hotel => {
+        const avgReviewRating = getAverageReviewRating(hotel.reviews);
+        return avgReviewRating >= minCustomerRating;
+      });
     }
 
     // Sorting
@@ -71,6 +87,20 @@ export function useFilteredHotels({
       case "rating":
         filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
         break;
+      case "review-rating-high":
+        filtered.sort((a, b) => {
+          const avgA = getAverageReviewRating(a.reviews);
+          const avgB = getAverageReviewRating(b.reviews);
+          return avgB - avgA;
+        });
+        break;
+      case "review-rating-low":
+        filtered.sort((a, b) => {
+          const avgA = getAverageReviewRating(a.reviews);
+          const avgB = getAverageReviewRating(b.reviews);
+          return avgA - avgB;
+        });
+        break;
       case "name":
         filtered.sort((a, b) => a.name.localeCompare(b.name));
         break;
@@ -79,7 +109,16 @@ export function useFilteredHotels({
     }
 
     return filtered;
-  }, [hotels, selectedLocations, priceRange, sortBy, selectedStars, selectedAmenities, minGuestRating]);
+  }, [
+    hotels, 
+    selectedLocations, 
+    priceRange, 
+    sortBy, 
+    selectedStars, 
+    selectedAmenities, 
+    minGuestRating,
+    minCustomerRating,
+  ]);
 
   return {
     filteredAndSortedHotels,

@@ -28,7 +28,6 @@ import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
-  // Use customer details from booking if available, otherwise fall back to user
   const displayName = booking.customerName || 
     (user?.firstName && user?.lastName ? `${user.firstName} ${user.lastName}` : user?.firstName || "Guest");
   
@@ -65,7 +64,7 @@ export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto p-0 gap-0">
-        {/* Header with Gradient */}
+        {/* Header */}
         <DialogHeader className="bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 text-white p-6 space-y-3 rounded-t-xl">
           <div className="flex items-start justify-between">
             <div className="space-y-1">
@@ -113,7 +112,7 @@ export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
 
         {/* Content */}
         <div className="p-6 space-y-6">
-          {/* Guest Information Card */}
+          {/* Guest Information */}
           <div className="group relative overflow-hidden rounded-xl border border-gray-200 bg-gradient-to-br from-gray-50 to-white p-5 transition-all duration-300 hover:shadow-md hover:border-blue-300">
             <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full -mr-16 -mt-16 group-hover:bg-blue-500/10 transition-all duration-300" />
             <div className="relative">
@@ -153,7 +152,7 @@ export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
             </div>
           </div>
 
-          {/* Contact Details Card (if payment is completed) */}
+          {/* Contact Details */}
           {isPaid && (booking.customerName || booking.customerEmail || booking.customerPhone) && (
             <div className="relative overflow-hidden rounded-xl border border-indigo-200 bg-gradient-to-br from-indigo-50 to-white p-5">
               <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full -mr-16 -mt-16" />
@@ -224,7 +223,7 @@ export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
 
           {/* Hotel & Room Information */}
           <div className="grid gap-4 sm:grid-cols-2">
-            {/* Hotel Details */}
+            {/* Hotel info */}
             <div className="group relative overflow-hidden rounded-xl border border-gray-200 bg-gradient-to-br from-purple-50 to-white p-5 transition-all duration-300 hover:shadow-md hover:border-purple-300">
               <div className="absolute top-0 right-0 w-24 h-24 bg-purple-500/5 rounded-full -mr-12 -mt-12 group-hover:bg-purple-500/10 transition-all duration-300" />
               <div className="relative space-y-3">
@@ -251,7 +250,7 @@ export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
               </div>
             </div>
 
-            {/* Room Details */}
+            {/* Room info */}
             <div className="group relative overflow-hidden rounded-xl border border-gray-200 bg-gradient-to-br from-green-50 to-white p-5 transition-all duration-300 hover:shadow-md hover:border-green-300">
               <div className="absolute top-0 right-0 w-24 h-24 bg-green-500/5 rounded-full -mr-12 -mt-12 group-hover:bg-green-500/10 transition-all duration-300" />
               <div className="relative space-y-3">
@@ -280,7 +279,7 @@ export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
             </div>
           </div>
 
-          {/* Stay Duration */}
+          {/* Duration */}
           <div className="relative overflow-hidden rounded-xl border border-gray-200 bg-gradient-to-br from-blue-50 via-indigo-50 to-white p-6">
             <div className="absolute top-0 right-0 w-40 h-40 bg-blue-500/5 rounded-full -mr-20 -mt-20" />
             <div className="relative">
@@ -301,7 +300,6 @@ export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
                   <p className="text-xs text-gray-500 mt-1.5">After 2:00 PM</p>
                 </div>
 
-                {/* Arrow/Nights */}
                 <div className="flex flex-col items-center justify-center">
                   <ArrowRight className="w-5 h-5 text-gray-400 mb-2 hidden sm:block" />
                   <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-2 rounded-xl shadow-md">
@@ -324,7 +322,7 @@ export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
             </div>
           </div>
 
-          {/* Payment Information */}
+          {/* Payment Info */}
           <div className="relative overflow-hidden rounded-xl border border-gray-200 bg-gradient-to-br from-emerald-50 to-white p-6">
             <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full -mr-16 -mt-16" />
             <div className="relative">
@@ -370,7 +368,7 @@ export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
             </div>
           </div>
 
-          {/* Booking Metadata */}
+          {/* Booking data */}
           <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
             <h3 className="font-semibold text-gray-900 mb-3 text-sm">
               Booking Details
@@ -398,7 +396,6 @@ export function BookingDetailsModal({ booking, user, isOpen, onClose }) {
           </div>
         </div>
 
-        {/* Footer */}
         <div className="sticky bottom-0 bg-gradient-to-t from-gray-50 to-white border-t border-gray-200 p-6">
           <button
             onClick={onClose}

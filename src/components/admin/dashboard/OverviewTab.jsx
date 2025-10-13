@@ -8,7 +8,7 @@ import {
   DollarSign,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BookingDetailsModal } from "./BookingDetailsModal"; // ✅ adjust import path if needed
+import { BookingDetailsModal } from "./BookingDetailsModal"; 
 
 export function OverviewTab({ bookings, clerkUsers, isLoading }) {
   const [selectedBooking, setSelectedBooking] = useState(null);
@@ -32,7 +32,7 @@ export function OverviewTab({ bookings, clerkUsers, isLoading }) {
 
   return (
     <div className="w-full flex flex-col lg:flex-row gap-6">
-      {/* Recent Bookings Card */}
+      {/* Recent Bookings*/}
       <div className="flex-1 bg-gradient-to-br from-white via-slate-50 to-gray-100 backdrop-blur-xl rounded-3xl shadow-lg border border-gray-200 p-8 transition-all hover:shadow-2xl hover:-translate-y-1">
         <div className="flex items-center justify-between mb-8">
           <div>
@@ -45,7 +45,7 @@ export function OverviewTab({ bookings, clerkUsers, isLoading }) {
           </div>
         </div>
 
-        {/* Loading Spinner */}
+        {/* Loading */}
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
@@ -151,7 +151,7 @@ export function OverviewTab({ bookings, clerkUsers, isLoading }) {
         )}
       </div>
 
-      {/* ✅ Booking Details Modal */}
+      {/* Booking Details Modal */}
       {selectedBooking && (
         <BookingDetailsModal
           booking={selectedBooking}

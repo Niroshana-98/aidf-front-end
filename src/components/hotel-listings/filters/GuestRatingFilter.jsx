@@ -1,27 +1,47 @@
-function GuestRatingFilter({ minGuestRating, setMinGuestRating }) {
+import { Star } from "lucide-react";
+
+function CustomerRatingFilter({ minCustomerRating, setMinCustomerRating }) {
   return (
     <div>
-      <h3 className="font-semibold mb-3">Guest Rating</h3>
+      <h3 className="font-semibold mb-3 flex items-center gap-2">
+        <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+        Customer Rating
+      </h3>
       <div className="space-y-2">
-        {[4.5, 4.0, 3.5, 3.0].map(rating => (
-          <label key={rating} className="flex items-center gap-2 cursor-pointer">
+        {[5, 4, 3, 2].map((rating) => (
+          <label
+            key={rating}
+            className="flex items-center gap-2 cursor-pointer hover:text-yellow-600 transition"
+          >
             <input
               type="radio"
-              name="guestRating"
-              checked={minGuestRating === rating}
-              onChange={() => setMinGuestRating(rating)}
-              className="rounded-full"
+              name="customerRating"
+              checked={minCustomerRating === rating}
+              onChange={() => setMinCustomerRating(rating)}
+              className="rounded-full accent-yellow-400"
             />
-            <span className="text-sm">{rating}+ and up</span>
+            <div className="flex items-center gap-1">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <Star
+                  key={star}
+                  className={`w-3 h-3 ${
+                    star <= rating
+                      ? "fill-yellow-400 text-yellow-400"
+                      : "text-gray-300"
+                  }`}
+                />
+              ))}
+              <span className="text-sm ml-1">{rating}+ and up</span>
+            </div>
           </label>
         ))}
-        <label className="flex items-center gap-2 cursor-pointer">
+        <label className="flex items-center gap-2 cursor-pointer hover:text-yellow-600 transition">
           <input
             type="radio"
-            name="guestRating"
-            checked={minGuestRating === 0}
-            onChange={() => setMinGuestRating(0)}
-            className="rounded-full"
+            name="customerRating"
+            checked={minCustomerRating === 0}
+            onChange={() => setMinCustomerRating(0)}
+            className="rounded-full accent-yellow-400"
           />
           <span className="text-sm">All ratings</span>
         </label>
@@ -30,4 +50,4 @@ function GuestRatingFilter({ minGuestRating, setMinGuestRating }) {
   );
 }
 
-export default GuestRatingFilter;
+export default CustomerRatingFilter;

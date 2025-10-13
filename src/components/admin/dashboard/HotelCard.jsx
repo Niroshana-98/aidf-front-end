@@ -41,7 +41,7 @@ export function HotelCard({ hotel, onDelete }) {
     <>
       <div className="group relative bg-white border border-gray-200 rounded-xl p-4 sm:p-5 hover:shadow-lg transition-all duration-200">
         <div className="flex flex-col lg:flex-row gap-4 lg:gap-5">
-          {/* Hotel Image */}
+          {/* Image */}
           <div className="relative w-full h-48 lg:w-48 lg:h-32 flex-shrink-0 rounded-lg overflow-hidden">
             {hotel.image ? (
               <img 
@@ -56,7 +56,7 @@ export function HotelCard({ hotel, onDelete }) {
             )}
           </div>
 
-          {/* Hotel Info */}
+          {/* Info */}
           <div className="flex-1 min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
               <div className="flex-1">
@@ -77,7 +77,7 @@ export function HotelCard({ hotel, onDelete }) {
               </Badge>
             </div>
 
-            {/* Stats Grid */}
+            {/* Stats */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
               <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-2">
                 <div className="bg-blue-100 p-1.5 rounded">
@@ -157,7 +157,7 @@ export function HotelCard({ hotel, onDelete }) {
             )}
           </div>
 
-          {/* Action Buttons */}
+          {/* Buttons */}
           <div className="flex flex-col sm:flex-row lg:flex-col gap-2 mt-4 lg:mt-0">
             <Button asChild variant="outline" size="sm" className="flex-0 p-2">
               <Link to={`/hotels/${hotel._id}`}>
@@ -184,7 +184,7 @@ export function HotelCard({ hotel, onDelete }) {
         </div>
       </div>
 
-      {/* Delete Confirmation Dialog */}
+      {/* Delete Confirmation */}
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>

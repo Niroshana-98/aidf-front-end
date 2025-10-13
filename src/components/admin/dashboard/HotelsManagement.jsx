@@ -29,7 +29,7 @@ export function HotelsManagement({
   const [sortBy, setSortBy] = useState("name");
   const [filterCategory, setFilterCategory] = useState("all");
 
-  // Apply sorting
+  // sorting
   const sortedHotels = [...hotels].sort((a, b) => {
     switch (sortBy) {
       case "name":
@@ -47,7 +47,7 @@ export function HotelsManagement({
     }
   });
 
-  // Apply category filter
+  // category filter
   const filteredHotels = filterCategory === "all" 
     ? sortedHotels 
     : sortedHotels.filter(hotel => hotel.category === filterCategory);

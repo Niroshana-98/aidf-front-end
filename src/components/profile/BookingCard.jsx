@@ -57,7 +57,7 @@ export function BookingCard({ booking }) {
             {getStatusBadge()}
           </div>
           
-          {/* Customer Info for PAID bookings */}
+          {/* Customer Info */}
           {booking.paymentStatus === "PAID" && (booking.customerName || booking.customerEmail || booking.customerPhone) && (
             <div className="bg-blue-50 rounded-lg p-3 mb-3 border border-blue-200">
               <div className="space-y-1">

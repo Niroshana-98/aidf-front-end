@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import toast from "react-hot-toast";
 import { useParams, useNavigate } from "react-router-dom";
 import { 
   useGetHotelByIdQuery, 
@@ -46,17 +47,17 @@ const BookingPage = () => {
 
   const handleConfirmBooking = async () => {
     if (!checkInDate || !checkOutDate) {
-      alert("Please select check-in and check-out dates");
+      toast.error("Please select check-in and check-out dates");
       return;
     }
     if (guests < 1 || guests > hotel.maxGuests) {
-      alert(`Please select between 1 and ${hotel.maxGuests} guests`);
+      toast.error(`Please select between 1 and ${hotel.maxGuests} guests`);
       return;
     }
 
     // Check availability before booking
     if (availabilityData && !availabilityData.isAvailable) {
-      alert(`All ${hotel.totalRooms} rooms are fully booked for these dates. Please try different dates.`);
+      toast.error(`All ${hotel.totalRooms} rooms are fully booked for these dates. Try different dates.`);
       return;
     }
 
@@ -76,11 +77,11 @@ const BookingPage = () => {
       
       // Handle specific errors
       if (error.data?.message?.includes("fully booked")) {
-        alert(error.data.message);
+        toast.error(error.data.message);
       } else if (error.data?.message) {
-        alert(error.data.message);
+        toast.error(error.data.message);
       } else {
-        alert("Failed to create booking. Please try again.");
+        toast.error("Failed to create booking. Please try again.");
       }
     }
   };

@@ -25,8 +25,11 @@ function HotelListings() {
   const [viewMode, setViewMode] = useURLState("view", "grid");
   const [showFilters, setShowFilters] = useState(false);
   const [locationSearch, setLocationSearch] = useState("");
+  
+  // Customer rating state
+  const [minCustomerRating, setMinCustomerRating] = useState(0);
 
-  // Filter states with URL persistence
+  // Filter states 
   const {
     selectedLocations,
     setSelectedLocations,
@@ -70,6 +73,7 @@ function HotelListings() {
     selectedStars,
     selectedAmenities,
     minGuestRating,
+    minCustomerRating, 
   });
 
   // AI Search filtering
@@ -103,7 +107,7 @@ function HotelListings() {
   // Reset to page 1 when filters or search changes
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedLocations, priceRange, sortBy, selectedStars, selectedAmenities, minGuestRating, query, isSearchMode]);
+  }, [selectedLocations, priceRange, sortBy, selectedStars, selectedAmenities, minGuestRating, minCustomerRating, query, isSearchMode]);
 
   const filteredLocations = locations?.filter(loc =>
     loc.name.toLowerCase().includes(locationSearch.toLowerCase())
@@ -294,8 +298,8 @@ function HotelListings() {
           allAmenities={allAmenities}
           selectedAmenities={selectedAmenities}
           handleAmenityToggle={handleAmenityToggle}
-          minGuestRating={minGuestRating}
-          setMinGuestRating={setMinGuestRating}
+          minCustomerRating={minCustomerRating}
+          setMinCustomerRating={setMinCustomerRating}
           activeFiltersCount={activeFiltersCount}
           clearAllFilters={clearAllFilters}
         />

@@ -17,7 +17,7 @@ function Navigation() {
   const getLinkClass = (path) =>
     `transition-colors text-sm ${
       currentPath === path
-        ? "text-blue-400 font-semibold" // ✅ Active link color
+        ? "text-blue-400 font-semibold" // Active link color
         : "hover:text-gray-300 text-white"
     }`;
 

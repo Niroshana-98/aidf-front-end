@@ -5,7 +5,7 @@ import LocationFilter from "./filters/LocationFilter";
 import PriceRangeFilter from "./filters/PriceRangeFilter";
 import StarRatingFilter from "./filters/StarRatingFilter";
 import AmenitiesFilter from "./filters/AmenitiesFilter";
-import GuestRatingFilter from "./filters/GuestRatingFilter";
+import CustomerRatingFilter from "./filters/GuestRatingFilter";
 
 function FiltersPanel({
   showFilters,
@@ -22,8 +22,8 @@ function FiltersPanel({
   allAmenities,
   selectedAmenities,
   handleAmenityToggle,
-  minGuestRating,
-  setMinGuestRating,
+  minCustomerRating,
+  setMinCustomerRating,
   activeFiltersCount,
   clearAllFilters,
 }) {
@@ -56,7 +56,10 @@ function FiltersPanel({
         </div>
 
         <div className="bg-gray-50 dark:bg-slate-700 p-4 rounded-xl shadow-sm">
-          <GuestRatingFilter minGuestRating={minGuestRating} setMinGuestRating={setMinGuestRating} />
+          <CustomerRatingFilter 
+            minCustomerRating={minCustomerRating} 
+            setMinCustomerRating={setMinCustomerRating} 
+          />
         </div>
       </div>
 

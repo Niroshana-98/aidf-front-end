@@ -98,6 +98,12 @@ export const api = createApi({
         { type: "Reviews", id: hotelId },
       ],
     }),
+    getAverageRatingForHotel: build.query({
+      query: (hotelId) => `reviews/hotel/${hotelId}/rating`,
+      providesTags: (result, error, hotelId) => [
+        { type: "Reviews", id: hotelId },
+      ],
+    }),
     // Booking endpoints
     createBooking: build.mutation({
       query: (booking) => ({
@@ -147,6 +153,12 @@ export const api = createApi({
         return response.data || response;
       },
     }),
+    deleteUserAccount: build.mutation({
+      query: () => ({
+        url: "user/delete",
+        method: "DELETE",
+      }),
+    }),
   }),
 });
 
@@ -161,6 +173,7 @@ export const {
   useGetAllLocationsQuery,
   useAddReviewMutation,
   useGetReviewsForHotelQuery,
+  useGetAverageRatingForHotelQuery,
   useCreateBookingMutation,
   useGetBookingByIdQuery,
   useGetUserBookingsQuery,
@@ -170,4 +183,5 @@ export const {
   useGetCheckoutSessionStatusQuery,
   useGetAllClerkUsersQuery,
   useGetAdminStatsQuery,
+  useDeleteUserAccountMutation,
 } = api;
