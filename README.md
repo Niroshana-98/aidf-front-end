@@ -1,5 +1,9 @@
 # AI Powered Search Booking Website - Frontend
 
+**Live Website:** [https://aidf-front-end.vercel.app/](https://aidf-front-end.vercel.app/)
+
+**Backend Repository:** [Niroshana-98/aidf-back-end](https://github.com/Niroshana-98/aidf-back-end)
+
 ## Project Introduction
 
 This is a modern, responsive frontend application for an AI-powered search and booking website. The project leverages cutting-edge technologies to deliver a seamless user experience with intelligent search capabilities, secure authentication, and smooth animations. Users can search, filter, and book services with an intuitive interface powered by artificial intelligence.
@@ -48,8 +52,8 @@ Ensure you have the following installed on your system:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/Niroshana-98/aidf-front-end
-cd aidf-5-front-end
+git clone https://github.com/Niroshana-98/aidf-front-end.git
+cd aidf-front-end
 ```
 
 ### Step 2: Install Dependencies
@@ -122,6 +126,32 @@ To test the production build locally:
 npm run preview
 ```
 
+or with yarn:
+
+```bash
+yarn preview
+```
+
+## Project Structure
+
+```
+project-root/
+├── src/
+│   ├── components/          # Reusable React components
+│   ├── pages/               # Page components
+│   ├── hooks/               # Custom React hooks
+│   ├── utils/               # Utility functions
+│   ├── assets/              # Images, fonts, static files
+│   ├── styles/              # Global CSS and Tailwind config
+│   ├── App.jsx              # Main application component
+│   └── main.jsx             # Application entry point
+├── public/                  # Public static assets
+├── .env                     # Environment variables (create this file)
+├── vite.config.js           # Vite configuration
+├── tailwind.config.js       # Tailwind CSS configuration
+├── package.json             # Project dependencies and scripts
+└── README.md                # This file
+```
 
 ## Getting Started with Development
 
