@@ -48,7 +48,7 @@ Ensure you have the following installed on your system:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Niroshana-98/aidf-front-end
 cd <your-project-directory>
 ```
 
@@ -122,32 +122,6 @@ To test the production build locally:
 npm run preview
 ```
 
-or with yarn:
-
-```bash
-yarn preview
-```
-
-## Project Structure
-
-```
-project-root/
-├── src/
-│   ├── components/          # Reusable React components
-│   ├── pages/               # Page components
-│   ├── hooks/               # Custom React hooks
-│   ├── utils/               # Utility functions
-│   ├── assets/              # Images, fonts, static files
-│   ├── styles/              # Global CSS and Tailwind config
-│   ├── App.jsx              # Main application component
-│   └── main.jsx             # Application entry point
-├── public/                  # Public static assets
-├── .env                     # Environment variables (create this file)
-├── vite.config.js           # Vite configuration
-├── tailwind.config.js       # Tailwind CSS configuration
-├── package.json             # Project dependencies and scripts
-└── README.md                # This file
-```
 
 ## Getting Started with Development
 
