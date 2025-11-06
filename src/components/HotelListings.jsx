@@ -27,7 +27,7 @@ function HotelListings() {
   const [locationSearch, setLocationSearch] = useState("");
   
   // Customer rating state
-  const [minCustomerRating, setMinCustomerRating] = useState(0);
+  //const [minCustomerRating, setMinCustomerRating] = useState(0);
 
   // Filter states 
   const {
@@ -43,6 +43,8 @@ function HotelListings() {
     setSelectedAmenities,
     minGuestRating,
     setMinGuestRating,
+    minCustomerRating, // Already included now
+    setMinCustomerRating,
     currentPage,
     setCurrentPage,
     activeFiltersCount,

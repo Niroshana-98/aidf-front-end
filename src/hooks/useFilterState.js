@@ -35,6 +35,11 @@ export function useFilterState() {
     const params = new URLSearchParams(window.location.search);
     return Number(params.get("guestRating")) || 0;
   });
+
+  const [minCustomerRating, setMinCustomerRating] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return Number(params.get("customerRating")) || 0;
+  });
   
   const [currentPage, setCurrentPage] = useState(() => {
     const params = new URLSearchParams(window.location.search);
@@ -51,13 +56,14 @@ export function useFilterState() {
     if (selectedStars.length > 0) params.set("stars", selectedStars.join(","));
     if (selectedAmenities.length > 0) params.set("amenities", selectedAmenities.join(","));
     if (minGuestRating > 0) params.set("guestRating", minGuestRating.toString());
+    if (minCustomerRating > 0) params.set("customerRating", minCustomerRating.toString());
     if (currentPage > 1) params.set("page", currentPage.toString());
     
     const newURL = params.toString() 
       ? `${window.location.pathname}?${params.toString()}`
       : window.location.pathname;
     window.history.replaceState({}, "", newURL);
-  }, [selectedLocations, priceRange, sortBy, selectedStars, selectedAmenities, minGuestRating, currentPage]);
+  }, [selectedLocations, priceRange, sortBy, selectedStars, selectedAmenities, minGuestRating, minCustomerRating, currentPage]);
 
   const handleLocationToggle = (locationName) => {
     setSelectedLocations(prev =>
@@ -85,6 +91,7 @@ export function useFilterState() {
     setSelectedStars([]);
     setSelectedAmenities([]);
     setMinGuestRating(0);
+    setMinCustomerRating(0); // ✅ Clear customer rating
     setSortBy("featured");
     setCurrentPage(1);
   };
@@ -94,7 +101,8 @@ export function useFilterState() {
     (priceRange.min > 0 || priceRange.max < 1000 ? 1 : 0) +
     selectedStars.length +
     selectedAmenities.length +
-    (minGuestRating > 0 ? 1 : 0);
+    (minGuestRating > 0 ? 1 : 0) +
+    (minCustomerRating > 0 ? 1 : 0); 
 
   return {
     selectedLocations,
@@ -109,6 +117,8 @@ export function useFilterState() {
     setSelectedAmenities,
     minGuestRating,
     setMinGuestRating,
+    minCustomerRating, 
+    setMinCustomerRating, 
     currentPage,
     setCurrentPage,
     activeFiltersCount,
